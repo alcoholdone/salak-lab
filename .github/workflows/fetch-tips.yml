@@ -40,4 +40,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "chore(tips): update RSS lottery tips and consensus scores"
+          git pull --rebase -X theirs origin main
           git push
