@@ -27,7 +27,10 @@ from lotto_pipeline.sources.manual_tips import (
     load_all_manual_tips,
     merge_tips_docs,
 )
-from lotto_pipeline.sources.news_rss import fetch_thai_lottery_news_rss
+from lotto_pipeline.sources.news_rss import (
+    fetch_thai_lottery_news_rss,
+    filter_articles_for_upcoming_draw,
+)
 from lotto_pipeline.sources.seed import (
     backfill_full_draws_from_glo,
     fetch_heart_archive,
@@ -312,25 +315,41 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
     next_draw_date = next_cal.draw_date
 
     print(f"Fetching direct Thai lottery RSS feeds for upcoming draw {next_draw_date}...")
-    articles = fetch_thai_lottery_news_rss()
-    print(f"Fetched {len(articles)} recent tip article(s).")
+    raw_articles = fetch_thai_lottery_news_rss()
+    articles = filter_articles_for_upcoming_draw(raw_articles, last_final_draw, next_draw_date)
+    print(
+        f"Fetched {len(raw_articles)} recent tip article(s); "
+        f"{len(articles)} match upcoming draw {next_draw_date} "
+        f"(filtered out {len(raw_articles) - len(articles)} past-draw item(s))."
+    )
     extracted = extract_tips_from_articles(articles, next_draw_date)
     methods = sorted({s.get("extraction_method", "rss-regex") for s in extracted})
     print(f"Extracted tips from {len(extracted)} source(s) using {methods}.")
 
+    captured_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    manual_docs = load_all_manual_tips(root / "sources" / "manual")
+    manual_for_next = get_tips_for_draw(manual_docs, next_draw_date)
     if extracted:
-        captured_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
         auto_doc = {
             "draw_date": next_draw_date,
             "captured_at": captured_at,
-            "note": f"รวบรวมอัตโนมัติจากข่าวหวยล่าสุด ({len(articles)} บทความ จากข่าวสด/Sanook)",
+            "note": f"รวบรวมอัตโนมัติจากข่าวหวยงวด {next_draw_date} ({len(articles)} บทความ จากข่าวสด)",
             "sources": extracted,
         }
-        manual_docs = load_all_manual_tips(root / "sources" / "manual")
         merged_docs = merge_tips_docs(manual_docs, auto_doc)
         next_doc = get_tips_for_draw(merged_docs, next_draw_date)
-        if next_doc:
-            write_json_atomic(data_dir / "tips" / f"{next_draw_date}.json", next_doc)
+    elif manual_for_next:
+        next_doc = manual_for_next
+    else:
+        next_doc = {
+            "draw_date": next_draw_date,
+            "captured_at": captured_at,
+            "note": "ยังไม่มีข่าวแนวทางสำหรับงวดนี้ (ระบบตรวจเช็กอัตโนมัติทุกวัน 08:00 และ 20:00 น.)",
+            "sources": [],
+        }
+
+    if next_doc is not None:
+        write_json_atomic(data_dir / "tips" / f"{next_draw_date}.json", next_doc)
 
     return cmd_analyze(root, today)
 

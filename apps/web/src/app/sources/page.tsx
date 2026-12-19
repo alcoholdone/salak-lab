@@ -163,7 +163,19 @@ export default function SourcesPage() {
           </div>
 
           <div className="mt-3 space-y-3">
-            {tips.sources.map((src) => (
+            {tips.sources.length === 0 ? (
+              <div className="border border-rule-strong bg-paper-alt px-4 py-6 text-center">
+                <p className="text-sm font-bold text-ink">
+                  ยังไม่มีข่าวแนวทางสำหรับ{formatThaiDateLong(tips.draw_date)}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                  ข่าวจากสำนักดังมักเริ่มเผยแพร่ช่วง 5–7 วันก่อนวันออกรางวัล
+                  ระบบจะตรวจเช็กและดึงให้อัตโนมัติทุกวันเวลา 08:00 และ 20:00 น.
+                  (ระหว่างนี้หน้าแรกคำนวณจากสถิติทางการ 100%)
+                </p>
+              </div>
+            ) : (
+              tips.sources.map((src) => (
               <article
                 key={src.id}
                 className="border border-rule-strong bg-paper p-3.5"
@@ -224,7 +236,8 @@ export default function SourcesPage() {
                   </div>
                 </div>
               </article>
-            ))}
+              ))
+            )}
           </div>
         </section>
       )}

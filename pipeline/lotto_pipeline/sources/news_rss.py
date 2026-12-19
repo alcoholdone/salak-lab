@@ -31,6 +31,65 @@ _SKIP_TITLE_RE = re.compile(
     r"ถูกรางวัลที่\s*1|ถูกหวย|เศรษฐีใหม่|เช็คดวงวันนี้|ดวงวันนี้|สถิติหวย"
 )
 
+_THAI_MONTHS_SHORT = (
+    "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
+    "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค.",
+)
+_THAI_MONTHS_LONG = (
+    "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+    "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
+)
+
+
+def _date_mention_regex(iso_date: str) -> re.Pattern[str]:
+    _, m_str, d_str = iso_date.split("-")
+    day = int(d_str)
+    month_idx = int(m_str) - 1
+    short_m = re.escape(_THAI_MONTHS_SHORT[month_idx])
+    long_m = re.escape(_THAI_MONTHS_LONG[month_idx])
+    return re.compile(rf"(?<!\d){day}\s*(?:{short_m}|{long_m})")
+
+
+def filter_articles_for_upcoming_draw(
+    articles: list[dict],
+    last_final_draw: str | None,
+    next_draw_date: str,
+) -> list[dict]:
+    """Filter out RSS articles belonging to the previous draw (2-layer check).
+
+    Layer 1: Drop articles published at or before the last draw time (16:00 ICT).
+    Layer 2: Drop articles whose headline/opening explicitly cites the last draw date
+             without mentioning the upcoming draw date.
+    """
+    if not articles:
+        return []
+
+    cutoff_dt: datetime | None = None
+    last_re: re.Pattern[str] | None = None
+    if last_final_draw and len(last_final_draw) == 10:
+        cutoff_dt = datetime.fromisoformat(f"{last_final_draw}T16:00:00+07:00")
+        last_re = _date_mention_regex(last_final_draw)
+    next_re = _date_mention_regex(next_draw_date)
+
+    kept: list[dict] = []
+    for art in articles:
+        pub_raw = art.get("published_at")
+        if cutoff_dt is not None and pub_raw:
+            try:
+                pub_dt = datetime.fromisoformat(pub_raw)
+                if pub_dt <= cutoff_dt:
+                    continue
+            except ValueError:
+                pass
+
+        if last_re is not None:
+            snippet = f"{art.get('title', '')} {(art.get('body') or '')[:350]}"
+            if last_re.search(snippet) and not next_re.search(snippet):
+                continue
+
+        kept.append(art)
+    return kept
+
 
 def _strip_html(text: str) -> str:
     cleaned = html.unescape(_HTML_TAG_RE.sub(" ", text or ""))

@@ -10,6 +10,7 @@ from lotto_pipeline.sources.llm_extract import (
     parse_json_from_text,
 )
 from lotto_pipeline.sources.manual_tips import merge_tips_docs
+from lotto_pipeline.sources.news_rss import filter_articles_for_upcoming_draw
 
 
 def test_regex_filters_thai_dates_and_years():
@@ -137,3 +138,36 @@ def test_extract_tips_from_khaosod_body_without_api_key(monkeypatch):
     assert tips[0]["extraction_method"] == "rss-regex"
     for expected in ("97", "94", "92", "72", "74", "42"):
         assert expected in tips[0]["numbers"]["last2"]
+
+
+def test_filter_articles_for_upcoming_draw():
+    articles = [
+        # Layer 1: published before last draw cutoff (16:00 ICT on Dec 17)
+        {
+            "title": "แม่น้ำหนึ่ง งวดนี้มาแรง",
+            "body": "ปล่อยแนวทางเลขท้าย 2 ตัว 97 94",
+            "published_at": "2026-12-17T10:00:00+07:00",
+        },
+        # Layer 2: published after Dec 17, but talks only about past draw 17 ธ.ค.
+        {
+            "title": "ควันหลงเลขเด็ด 17 ธ.ค. 69",
+            "body": "สรุปแนวทางงวด 17 ธันวาคม 2569 ที่ผ่านมา",
+            "published_at": "2026-12-18T09:00:00+07:00",
+        },
+        # Kept: mentions upcoming draw 2 ม.ค.
+        {
+            "title": "ปฏิทินหลวงปู่ศิลา งวด 2 ม.ค. 70",
+            "body": "เทียบจากงวด 17 ธ.ค. เพื่อเตรียมลุ้นงวด 2 มกราคม 2570",
+            "published_at": "2026-12-18T12:00:00+07:00",
+        },
+        # Kept: fresh article published after cutoff with no past draw mention
+        {
+            "title": "เลขเด็ดงวดใหม่รับปีใหม่",
+            "body": "จับตาแนวทาง 47 74 289",
+            "published_at": "2026-12-19T08:00:00+07:00",
+        },
+    ]
+    kept = filter_articles_for_upcoming_draw(articles, "2026-12-17", "2027-01-02")
+    assert len(kept) == 2
+    assert kept[0]["title"] == "ปฏิทินหลวงปู่ศิลา งวด 2 ม.ค. 70"
+    assert kept[1]["title"] == "เลขเด็ดงวดใหม่รับปีใหม่"
