@@ -73,6 +73,50 @@ def get_draws_for_year(year: int) -> YearCalendar:
     return YearCalendar(year=year, draws=draws)
 
 
+def reconcile_calendar_with_draws(
+    cal: YearCalendar,
+    actual_draws: list,
+    next_draw: CalendarDraw | None = None,
+) -> YearCalendar:
+    """Reconcile nominal calendar slots with actual finalized GLO draw dates and verified next draw."""
+    year_prefix = f"{cal.year:04d}-"
+
+    def _slot(iso_date: str) -> tuple[int, int]:
+        month = int(iso_date[5:7])
+        day = int(iso_date[8:10])
+        return (month, 0 if day <= 10 else 1)
+
+    by_slot: dict[tuple[int, int], CalendarDraw] = {_slot(d.draw_date): d for d in cal.draws}
+
+    for rec in actual_draws:
+        d_date = rec.draw_date
+        if not d_date.startswith(year_prefix) or rec.status != "final":
+            continue
+        day = int(d_date[8:10])
+        slot = _slot(d_date)
+        existing = by_slot.get(slot)
+        if day in (1, 16):
+            by_slot[slot] = CalendarDraw(draw_date=d_date, is_rescheduled=False)
+        else:
+            reason = (
+                existing.reason
+                if existing and existing.draw_date == d_date and existing.reason
+                else "เลื่อนวันออกรางวัลตามประกาศกองสลาก"
+            )
+            by_slot[slot] = CalendarDraw(
+                draw_date=d_date,
+                is_rescheduled=True,
+                reason=reason,
+            )
+
+    if next_draw is not None and next_draw.draw_date.startswith(year_prefix):
+        slot = _slot(next_draw.draw_date)
+        by_slot[slot] = next_draw
+
+    reconciled = sorted(by_slot.values(), key=lambda x: x.draw_date)
+    return YearCalendar(year=cal.year, draws=reconciled)
+
+
 def get_next_draw(today: date) -> CalendarDraw:
     """Return the first draw date strictly after `today` (or on `today`)."""
     today_iso = today.isoformat()

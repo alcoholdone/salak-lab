@@ -14,7 +14,11 @@ from lotto_pipeline.analysis.backtest import (
 )
 from lotto_pipeline.analysis.scoring import build_prediction
 from lotto_pipeline.analysis.signals import build_all6_positional_stats, build_last2_matrix
-from lotto_pipeline.calendar import get_draws_for_year, get_next_draw
+from lotto_pipeline.calendar import (
+    get_draws_for_year,
+    get_next_draw,
+    reconcile_calendar_with_draws,
+)
 from lotto_pipeline.models import CalendarDraw, DataIndex
 from lotto_pipeline.sources.llm_extract import (
     extract_tips_from_articles,
@@ -205,9 +209,9 @@ def cmd_analyze(root: Path, today: date) -> int:
     next_cal = _resolve_next_draw(data_dir, last_final_draw, today)
     next_draw_date = next_cal.draw_date
 
-    # Save calendars for current and next year
+    # Save calendars for current and next year (reconciled with actual GLO draw dates)
     for y in sorted({today.year, int(next_draw_date[:4])}):
-        cal = get_draws_for_year(y)
+        cal = reconcile_calendar_with_draws(get_draws_for_year(y), finals, next_draw=next_cal)
         cal_dict = cal.to_schema_dict()
         validate_with_schema(cal_dict, schemas_dir / "calendar.schema.json")
         write_json_if_changed(data_dir / "calendar" / f"{y}.json", cal_dict)

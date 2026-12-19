@@ -97,8 +97,9 @@
       "is_rescheduled": false
     },
     {
-      "draw_date": "2026-12-16",
-      "is_rescheduled": false
+      "draw_date": "2026-12-17",
+      "is_rescheduled": true,
+      "reason": "เลื่อนวันออกรางวัลตามประกาศกองสลาก"
     }
   ]
 }
