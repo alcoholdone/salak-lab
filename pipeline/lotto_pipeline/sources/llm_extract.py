@@ -1,4 +1,4 @@
-"""Extract Thai lottery tips & verify next draw date (Gemini Search Grounding + regex fallback)."""
+"""Extract Thai lottery tips & verify next draw date (Gemini Interactions Search Grounding + regex fallback)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,10 @@ import httpx
 
 from lotto_pipeline.models import CalendarDraw
 
-GEMINI_ENDPOINT = (
+GEMINI_INTERACTIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
+GEMINI_INTERACTIONS_MODEL = "gemini-4-hydrogen"
+GEMINI_API_REVISION = "2026-05-20"
+GEMINI_CLASSIC_ENDPOINT = (
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 )
 
@@ -79,7 +82,6 @@ def parse_json_from_text(text: str) -> Any | None:
     except json.JSONDecodeError:
         pass
 
-    # Fallback: locate outermost [...] or {...}
     for open_ch, close_ch in (("[", "]"), ("{", "}")):
         start = raw.find(open_ch)
         end = raw.rfind(close_ch)
@@ -89,6 +91,36 @@ def parse_json_from_text(text: str) -> Any | None:
             except json.JSONDecodeError:
                 continue
     return None
+
+
+def parse_interactions_response(body: dict) -> tuple[str, list[str]]:
+    """Extract concatenated output text and url_citation URLs from Gemini Interactions API response."""
+    texts: list[str] = []
+    urls: list[str] = []
+
+    def _collect_content(blocks: list) -> None:
+        for block in blocks:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "text" and isinstance(block.get("text"), str):
+                texts.append(block["text"])
+            for ann in block.get("annotations") or []:
+                if isinstance(ann, dict) and ann.get("type") == "url_citation":
+                    u = str(ann.get("url") or "").strip()
+                    if u and u not in urls:
+                        urls.append(u)
+
+    for step in body.get("steps") or []:
+        if isinstance(step, dict) and step.get("type") == "model_output":
+            _collect_content(step.get("content") or [])
+
+    if not texts and isinstance(body.get("outputs"), list):
+        _collect_content(body["outputs"])
+
+    if not texts and isinstance(body.get("output_text"), str):
+        texts.append(body["output_text"])
+
+    return "\n".join(texts).strip(), urls
 
 
 def _extract_grounding_urls(candidate: dict) -> list[str]:
@@ -101,6 +133,70 @@ def _extract_grounding_urls(candidate: dict) -> list[str]:
         if uri and uri not in urls:
             urls.append(uri)
     return urls
+
+
+def _call_gemini_search(
+    prompt: str, api_key: str, timeout: float = 45.0
+) -> tuple[str, list[str]] | None:
+    """Call Gemini Interactions API (gemini-4-hydrogen + google_search) with classic fallback."""
+    headers_interactions = {
+        "x-goog-api-key": api_key,
+        "Content-Type": "application/json",
+        "Api-Revision": GEMINI_API_REVISION,
+    }
+    payload_interactions = {
+        "model": GEMINI_INTERACTIONS_MODEL,
+        "input": prompt,
+        "tools": [{"type": "google_search"}],
+    }
+    with httpx.Client(timeout=timeout) as client:
+        try:
+            resp = client.post(
+                GEMINI_INTERACTIONS_ENDPOINT,
+                json=payload_interactions,
+                headers=headers_interactions,
+            )
+            if resp.is_success:
+                text, urls = parse_interactions_response(resp.json())
+                if text:
+                    return text, urls
+                print("WARN: Gemini Interactions API returned empty text.")
+            else:
+                print(
+                    f"WARN: Gemini Interactions API HTTP {resp.status_code}: {resp.text[:300]}"
+                )
+        except Exception as exc:
+            print(f"WARN: Gemini Interactions API error: {type(exc).__name__}: {exc}")
+
+        # Fallback once to classic generateContent endpoint
+        try:
+            resp2 = client.post(
+                GEMINI_CLASSIC_ENDPOINT,
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.1},
+                },
+                headers={
+                    "x-goog-api-key": api_key,
+                    "Content-Type": "application/json",
+                },
+            )
+            if resp2.is_success:
+                body = resp2.json()
+                candidate = body["candidates"][0]
+                text = candidate["content"]["parts"][0]["text"]
+                urls = _extract_grounding_urls(candidate)
+                if text:
+                    return text, urls
+            else:
+                print(
+                    f"WARN: Gemini classic API HTTP {resp2.status_code}: {resp2.text[:300]}"
+                )
+        except Exception as exc:
+            print(f"WARN: Gemini classic API error: {type(exc).__name__}: {exc}")
+
+    return None
 
 
 def _validate_next_draw_date(
@@ -137,6 +233,7 @@ def verify_next_draw_with_gemini(
     """Verify the actual next Thai GLO draw date using Gemini + Google Search Grounding."""
     key = (api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
     if not key:
+        print("INFO: GEMINI_API_KEY not set; skipping online next-draw verification.")
         return None
 
     today_th = _format_thai_date_long(today.isoformat())
@@ -150,41 +247,28 @@ def verify_next_draw_with_gemini(
         "ตอบกลับเป็น JSON Object เท่านั้น ห้ามมีข้อความอื่น:\n"
         '{"draw_date": "YYYY-MM-DD", "is_rescheduled": true, "reason": "เหตุผลภาษาไทยถ้าเลื่อนวัน หรือ null"}'
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.0},
-    }
-    try:
-        with httpx.Client(timeout=30.0) as client:
-            resp = client.post(
-                f"{GEMINI_ENDPOINT}?key={key}",
-                json=payload,
-                headers={"Content-Type": "application/json"},
-            )
-            resp.raise_for_status()
-            body = resp.json()
-        text = body["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = parse_json_from_text(text)
-        if not isinstance(parsed, dict):
-            return None
-        cand_date = str(parsed.get("draw_date") or "").strip()
-        if not _validate_next_draw_date(cand_date, last_final_draw, today):
-            print(f"WARN: Rejected out-of-bounds Gemini draw_date={cand_date!r}")
-            return None
-        is_rescheduled = bool(parsed.get("is_rescheduled", False))
-        reason_raw = parsed.get("reason")
-        reason = str(reason_raw).strip() if reason_raw else None
-        if reason and reason.lower() in ("null", "none"):
-            reason = None
-        return CalendarDraw(
-            draw_date=cand_date,
-            is_rescheduled=is_rescheduled,
-            reason=reason,
-        )
-    except Exception as exc:
-        print(f"WARN: Gemini next-draw verification failed: {exc}")
+    res = _call_gemini_search(prompt, key, timeout=30.0)
+    if res is None:
         return None
+    text, _ = res
+    parsed = parse_json_from_text(text)
+    if not isinstance(parsed, dict):
+        print(f"WARN: Gemini next-draw returned non-object JSON: {text[:200]}")
+        return None
+    cand_date = str(parsed.get("draw_date") or "").strip()
+    if not _validate_next_draw_date(cand_date, last_final_draw, today):
+        print(f"WARN: Rejected out-of-bounds Gemini draw_date={cand_date!r}")
+        return None
+    is_rescheduled = bool(parsed.get("is_rescheduled", False))
+    reason_raw = parsed.get("reason")
+    reason = str(reason_raw).strip() if reason_raw else None
+    if reason and reason.lower() in ("null", "none"):
+        reason = None
+    return CalendarDraw(
+        draw_date=cand_date,
+        is_rescheduled=is_rescheduled,
+        reason=reason,
+    )
 
 
 def _clean_num_list(values: Iterable | None, width: int) -> list[str]:
@@ -205,9 +289,10 @@ def fetch_tips_with_gemini_search(
     draw_date: str,
     api_key: str | None = None,
 ) -> list[dict]:
-    """Use Gemini 2.5 Flash + Google Search Grounding to gather real Thai lottery tips."""
+    """Use Gemini + Google Search Grounding to gather real Thai lottery tips."""
     key = (api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
     if not key:
+        print("INFO: GEMINI_API_KEY not set; skipping Gemini Search tips.")
         return []
 
     thai_date = _format_thai_date_long(draw_date)
@@ -230,71 +315,57 @@ def fetch_tips_with_gemini_search(
         "  }\n"
         "]"
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.1},
-    }
-    try:
-        with httpx.Client(timeout=45.0) as client:
-            resp = client.post(
-                f"{GEMINI_ENDPOINT}?key={key}",
-                json=payload,
-                headers={"Content-Type": "application/json"},
-            )
-            resp.raise_for_status()
-            body = resp.json()
-        candidate = body["candidates"][0]
-        text = candidate["content"]["parts"][0]["text"]
-        grounding_urls = _extract_grounding_urls(candidate)
-        parsed = parse_json_from_text(text)
-        if not isinstance(parsed, list):
-            print("WARN: Gemini Search returned non-list JSON for tips.")
-            return []
-
-        results: list[dict] = []
-        seen_ids: set[str] = set()
-        for idx, row in enumerate(parsed):
-            if not isinstance(row, dict):
-                continue
-            name = str(row.get("name") or "").strip()
-            if not name or _NON_GLO_RE.search(name):
-                continue
-            nums = {
-                "last2": _clean_num_list(row.get("last2"), 2)[:12],
-                "last3": _clean_num_list(row.get("last3"), 3)[:8],
-                "front3": _clean_num_list(row.get("front3"), 3)[:6],
-                "first6": _clean_num_list(row.get("first6"), 6)[:3],
-            }
-            if not any(nums[k] for k in ("last2", "last3", "front3", "first6")):
-                continue
-            sid = _slugify_publisher(name, prefix="rss")
-            if sid in seen_ids:
-                continue
-            seen_ids.add(sid)
-
-            url = str(row.get("url") or "").strip()
-            if not url.startswith(("http://", "https://")):
-                url = grounding_urls[idx] if idx < len(grounding_urls) else (
-                    grounding_urls[0] if grounding_urls else ""
-                )
-            note = str(row.get("note") or "").strip() or f"รวบรวมจากข่าวสำหรับงวด {thai_date}"
-            results.append(
-                {
-                    "id": sid,
-                    "name": name,
-                    "url": url,
-                    "note": note,
-                    "is_demo": False,
-                    "extraction_method": "gemini",
-                    "published_at": now_iso,
-                    "numbers": nums,
-                }
-            )
-        return results
-    except Exception as exc:
-        print(f"WARN: Gemini Search tips fetch failed: {exc}")
+    res = _call_gemini_search(prompt, key, timeout=60.0)
+    if res is None:
         return []
+    text, grounding_urls = res
+    parsed = parse_json_from_text(text)
+    if not isinstance(parsed, list):
+        print(f"WARN: Gemini Search returned non-list JSON for tips: {text[:200]}")
+        return []
+
+    results: list[dict] = []
+    seen_ids: set[str] = set()
+    for idx, row in enumerate(parsed):
+        if not isinstance(row, dict):
+            continue
+        name = str(row.get("name") or "").strip()
+        if not name or _NON_GLO_RE.search(name):
+            continue
+        nums = {
+            "last2": _clean_num_list(row.get("last2"), 2)[:12],
+            "last3": _clean_num_list(row.get("last3"), 3)[:8],
+            "front3": _clean_num_list(row.get("front3"), 3)[:6],
+            "first6": _clean_num_list(row.get("first6"), 6)[:3],
+        }
+        if not any(nums[k] for k in ("last2", "last3", "front3", "first6")):
+            continue
+        sid = _slugify_publisher(name, prefix="rss")
+        if sid in seen_ids:
+            continue
+        seen_ids.add(sid)
+
+        url = str(row.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            url = (
+                grounding_urls[idx]
+                if idx < len(grounding_urls)
+                else (grounding_urls[0] if grounding_urls else "")
+            )
+        note = str(row.get("note") or "").strip() or f"รวบรวมจากข่าวสำหรับงวด {thai_date}"
+        results.append(
+            {
+                "id": sid,
+                "name": name,
+                "url": url,
+                "note": note,
+                "is_demo": False,
+                "extraction_method": "gemini",
+                "published_at": now_iso,
+                "numbers": nums,
+            }
+        )
+    return results
 
 
 def extract_numbers_regex(text: str) -> dict[str, list[str]]:

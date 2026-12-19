@@ -5,6 +5,7 @@ from lotto_pipeline.models import DrawRecord
 from lotto_pipeline.sources.llm_extract import (
     _validate_next_draw_date,
     extract_numbers_regex,
+    parse_interactions_response,
     parse_json_from_text,
 )
 from lotto_pipeline.sources.manual_tips import merge_tips_docs
@@ -89,3 +90,29 @@ def test_validate_next_draw_date_bounds():
     assert _validate_next_draw_date("2026-12-18", "2026-12-17", today) is False  # < today
     assert _validate_next_draw_date("2027-03-01", "2026-12-17", today) is False  # > 35 days
     assert _validate_next_draw_date("not-a-date", "2026-12-17", today) is False
+
+
+def test_parse_interactions_response():
+    sample = {
+        "steps": [
+            {"type": "google_search_call", "arguments": {"queries": ["เลขเด็ด"]}},
+            {
+                "type": "model_output",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": '[{"name":"ไทยรัฐ","last2":["47"]}]',
+                        "annotations": [
+                            {
+                                "type": "url_citation",
+                                "url": "https://www.thairath.co.th/lottery/news",
+                            }
+                        ],
+                    }
+                ],
+            },
+        ]
+    }
+    text, urls = parse_interactions_response(sample)
+    assert "ไทยรัฐ" in text
+    assert urls == ["https://www.thairath.co.th/lottery/news"]
