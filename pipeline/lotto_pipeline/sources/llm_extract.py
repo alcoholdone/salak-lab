@@ -14,10 +14,10 @@ import httpx
 from lotto_pipeline.models import CalendarDraw
 
 GEMINI_INTERACTIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
-GEMINI_INTERACTIONS_MODEL = "gemini-4-hydrogen"
+GEMINI_INTERACTIONS_MODELS = ("gemini-3.5-flash-lite", "gemini-4-hydrogen")
 GEMINI_API_REVISION = "2026-05-20"
 GEMINI_CLASSIC_ENDPOINT = (
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 )
 
 _THAI_MONTHS_LONG = (
@@ -144,29 +144,32 @@ def _call_gemini_search(
         "Content-Type": "application/json",
         "Api-Revision": GEMINI_API_REVISION,
     }
-    payload_interactions = {
-        "model": GEMINI_INTERACTIONS_MODEL,
-        "input": prompt,
-        "tools": [{"type": "google_search"}],
-    }
     with httpx.Client(timeout=timeout) as client:
-        try:
-            resp = client.post(
-                GEMINI_INTERACTIONS_ENDPOINT,
-                json=payload_interactions,
-                headers=headers_interactions,
-            )
-            if resp.is_success:
-                text, urls = parse_interactions_response(resp.json())
-                if text:
-                    return text, urls
-                print("WARN: Gemini Interactions API returned empty text.")
-            else:
-                print(
-                    f"WARN: Gemini Interactions API HTTP {resp.status_code}: {resp.text[:300]}"
+        for model_name in GEMINI_INTERACTIONS_MODELS:
+            payload_interactions = {
+                "model": model_name,
+                "input": prompt,
+                "tools": [{"type": "google_search"}],
+            }
+            try:
+                resp = client.post(
+                    GEMINI_INTERACTIONS_ENDPOINT,
+                    json=payload_interactions,
+                    headers=headers_interactions,
                 )
-        except Exception as exc:
-            print(f"WARN: Gemini Interactions API error: {type(exc).__name__}: {exc}")
+                if resp.is_success:
+                    text, urls = parse_interactions_response(resp.json())
+                    if text:
+                        return text, urls
+                    print(f"WARN: Gemini Interactions API ({model_name}) returned empty text.")
+                else:
+                    print(
+                        f"WARN: Gemini Interactions API ({model_name}) HTTP {resp.status_code}: {resp.text[:300]}"
+                    )
+            except Exception as exc:
+                print(
+                    f"WARN: Gemini Interactions API ({model_name}) error: {type(exc).__name__}: {exc}"
+                )
 
         # Fallback once to classic generateContent endpoint
         try:
