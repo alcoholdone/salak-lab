@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BacktestDashboard } from "@/components/BacktestDashboard";
+import { DrawCalendarCard } from "@/components/DrawCalendarCard";
 import { Heatmap100 } from "@/components/Heatmap100";
 import { LottoPicker, type LottoPickerOption } from "@/components/LottoPicker";
 import { MonteCarloSimulator } from "@/components/MonteCarloSimulator";
@@ -16,7 +17,7 @@ import {
 import type { DataIndex, DetailedBacktest, DrawRecord, Last2Matrix } from "@/lib/schemas";
 import { formatThaiDateShort } from "@/lib/thai-date";
 
-type StatsTab = "heatmap" | "backtest" | "tools";
+type StatsTab = "heatmap" | "calendar" | "backtest" | "tools";
 
 export default function StatsPage() {
   const [tab, setTab] = useState<StatsTab>("heatmap");
@@ -131,13 +132,14 @@ export default function StatsPage() {
         <div
           role="tablist"
           aria-label="หมวดหมู่สถิติ"
-          className="mt-3 grid grid-cols-3 rounded-[2px] border border-rule-strong bg-paper-alt p-0.5 text-xs"
+          className="mt-3 grid grid-cols-4 rounded-[2px] border border-rule-strong bg-paper-alt p-0.5 text-xs"
         >
           {(
             [
-              ["heatmap", "ตารางความร้อน"],
-              ["backtest", "ผลทดสอบย้อนหลัง"],
-              ["tools", "จัดชุด & จำลอง"],
+              ["heatmap", "ความร้อน"],
+              ["calendar", "ปฏิทิน"],
+              ["backtest", "Backtest"],
+              ["tools", "เครื่องมือ"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -147,7 +149,7 @@ export default function StatsPage() {
               aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={cn(
-                "min-h-[38px] rounded-[2px] px-1.5 font-semibold transition-colors",
+                "min-h-[38px] rounded-[2px] px-1 font-semibold transition-colors",
                 tab === id ? "bg-ink text-paper" : "text-ink-muted hover:text-ink"
               )}
             >
@@ -156,6 +158,14 @@ export default function StatsPage() {
           ))}
         </div>
       </header>
+
+      {tab === "calendar" && (
+        <DrawCalendarCard
+          nextDrawDate={index.next_draw}
+          lastFinalDraw={index.last_final_draw}
+          generatedAt={index.generated_at}
+        />
+      )}
 
       {tab === "backtest" && (
         detailedBt ? (

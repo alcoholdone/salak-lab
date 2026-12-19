@@ -18,6 +18,36 @@ def write_json_atomic(path: Path, data: object) -> None:
     tmp.replace(path)
 
 
+def _strip_ignored_keys(obj: object, ignore_keys: set[str]) -> object:
+    if isinstance(obj, dict):
+        return {
+            k: _strip_ignored_keys(v, ignore_keys)
+            for k, v in obj.items()
+            if k not in ignore_keys
+        }
+    if isinstance(obj, list):
+        return [_strip_ignored_keys(v, ignore_keys) for v in obj]
+    return obj
+
+
+def write_json_if_changed(
+    path: Path,
+    data: object,
+    ignore_keys: tuple[str, ...] = ("generated_at", "captured_at"),
+) -> bool:
+    """Write JSON atomically only if content changed (ignoring volatile timestamp keys)."""
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            ignored = set(ignore_keys)
+            if _strip_ignored_keys(existing, ignored) == _strip_ignored_keys(data, ignored):
+                return False
+        except (ValueError, OSError):
+            pass
+    write_json_atomic(path, data)
+    return True
+
+
 def validate_with_schema(data: dict, schema_path: Path) -> None:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     jsonschema.validate(instance=data, schema=schema)

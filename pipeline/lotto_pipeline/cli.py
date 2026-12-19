@@ -44,6 +44,7 @@ from lotto_pipeline.storage import (
     upsert_full_draws,
     validate_with_schema,
     write_json_atomic,
+    write_json_if_changed,
 )
 
 
@@ -209,7 +210,7 @@ def cmd_analyze(root: Path, today: date) -> int:
         cal = get_draws_for_year(y)
         cal_dict = cal.to_schema_dict()
         validate_with_schema(cal_dict, schemas_dir / "calendar.schema.json")
-        write_json_atomic(data_dir / "calendar" / f"{y}.json", cal_dict)
+        write_json_if_changed(data_dir / "calendar" / f"{y}.json", cal_dict)
 
     # Load manual tips + preserve any previously fetched RSS tips
     manual_docs = load_all_manual_tips(manual_dir)
@@ -231,19 +232,19 @@ def cmd_analyze(root: Path, today: date) -> int:
     tips_docs = merge_tips_docs(manual_docs, existing_auto_doc)
     leaderboard = compute_sources_leaderboard(tips_docs, draws_by_date)
     source_weights = {entry["id"]: float(entry["weight"]) for entry in leaderboard}
-    write_json_atomic(data_dir / "sources.json", {"sources": leaderboard})
+    write_json_if_changed(data_dir / "sources.json", {"sources": leaderboard})
 
     for doc in tips_docs:
-        write_json_atomic(data_dir / "tips" / f"{doc['draw_date']}.json", doc)
+        write_json_if_changed(data_dir / "tips" / f"{doc['draw_date']}.json", doc)
 
     tips_for_next = get_tips_for_draw(tips_docs, next_draw_date)
 
     # Strict walk-forward backtest (+ per-signal & yearly breakdown)
     print("Running walk-forward backtest...")
     backtest = run_walk_forward_backtest(finals, full_draws=full_draws)
-    write_json_atomic(data_dir / "backtest" / "summary.json", backtest.model_dump())
+    write_json_if_changed(data_dir / "backtest" / "summary.json", backtest.model_dump())
     detailed_bt = run_detailed_last2_backtest(finals)
-    write_json_atomic(data_dir / "backtest" / "detailed.json", detailed_bt)
+    write_json_if_changed(data_dir / "backtest" / "detailed.json", detailed_bt)
 
     # Prediction for next draw
     print(f"Generating prediction for next draw {next_draw_date}...")
@@ -257,14 +258,14 @@ def cmd_analyze(root: Path, today: date) -> int:
     )
     pred_dict = prediction.model_dump()
     validate_with_schema(pred_dict, schemas_dir / "prediction.schema.json")
-    write_json_atomic(data_dir / "predictions" / f"{next_draw_date}.json", pred_dict)
+    write_json_if_changed(data_dir / "predictions" / f"{next_draw_date}.json", pred_dict)
 
     # 10x10 heatmap matrix for last2 & positional stats for all 168 6-digit prizes
     target_month = int(next_draw_date[5:7])
     matrix = build_last2_matrix(finals, target_month=target_month)
-    write_json_atomic(data_dir / "stats" / "last2_matrix.json", matrix)
+    write_json_if_changed(data_dir / "stats" / "last2_matrix.json", matrix)
     all6_stats = build_all6_positional_stats(full_draws)
-    write_json_atomic(data_dir / "stats" / "all6_positional.json", all6_stats)
+    write_json_if_changed(data_dir / "stats" / "all6_positional.json", all6_stats)
 
     # Latest draw & index
     generated_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
@@ -279,7 +280,7 @@ def cmd_analyze(root: Path, today: date) -> int:
         },
         "total_draws": len(draws),
     }
-    write_json_atomic(data_dir / "latest.json", latest_payload)
+    write_json_if_changed(data_dir / "latest.json", latest_payload)
 
     available_years = sorted({int(d.draw_date[:4]) for d in draws})
     index_obj = DataIndex(
@@ -293,7 +294,7 @@ def cmd_analyze(root: Path, today: date) -> int:
     )
     index_dict = index_obj.model_dump()
     validate_with_schema(index_dict, schemas_dir / "index.schema.json")
-    write_json_atomic(data_dir / "index.json", index_dict)
+    write_json_if_changed(data_dir / "index.json", index_dict)
 
     print(
         f"Done! total_draws={len(draws)} full_draws={len(full_draws)} "
@@ -330,10 +331,11 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
     manual_docs = load_all_manual_tips(root / "sources" / "manual")
     manual_for_next = get_tips_for_draw(manual_docs, next_draw_date)
     if extracted:
+        pub_names = "/".join(sorted({str(a.get("publisher") or "RSS") for a in articles}))
         auto_doc = {
             "draw_date": next_draw_date,
             "captured_at": captured_at,
-            "note": f"รวบรวมอัตโนมัติจากข่าวหวยงวด {next_draw_date} ({len(articles)} บทความ จากข่าวสด)",
+            "note": f"รวบรวมอัตโนมัติจากข่าวหวยงวด {next_draw_date} ({len(articles)} บทความ จาก {pub_names})",
             "sources": extracted,
         }
         merged_docs = merge_tips_docs(manual_docs, auto_doc)
@@ -349,7 +351,7 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
         }
 
     if next_doc is not None:
-        write_json_atomic(data_dir / "tips" / f"{next_draw_date}.json", next_doc)
+        write_json_if_changed(data_dir / "tips" / f"{next_draw_date}.json", next_doc)
 
     return cmd_analyze(root, today)
 

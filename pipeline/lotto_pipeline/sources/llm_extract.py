@@ -79,6 +79,10 @@ def _slugify_publisher(name: str, prefix: str = "rss") -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9ก-๙]+", "-", (name or "").strip().lower()).strip("-")
     if not cleaned:
         return f"{prefix}-news"
+    # Hash when Thai characters are present so distinct gurus from the same publisher don't collide
+    if re.search(r"[ก-๙]", cleaned):
+        digest = hashlib.sha1(cleaned.encode("utf-8")).hexdigest()[:8]
+        return f"{prefix}-{digest}"
     ascii_part = re.sub(r"[^a-z0-9]+", "-", cleaned).strip("-")
     if ascii_part and len(ascii_part) >= 4:
         return f"{prefix}-{ascii_part[:32]}"
@@ -361,7 +365,11 @@ def extract_tips_from_articles(articles: list[dict], draw_date: str) -> list[dic
         if not any(nums[k] for k in ("last2", "last3", "front3", "first6")):
             continue
 
+        # Use unique hash when guru name isn't matched (avoids collapsing unrelated articles from same publisher)
         sid = _slugify_publisher(name, prefix="rss")
+        if name.startswith(f"{publisher}:"):
+            digest = hashlib.sha1(art.get("url", title).encode("utf-8")).hexdigest()[:8]
+            sid = f"rss-{digest}"
         if sid not in grouped:
             grouped[sid] = {
                 "id": sid,

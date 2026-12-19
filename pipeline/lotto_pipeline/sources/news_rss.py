@@ -10,9 +10,11 @@ from email.utils import parsedate_to_datetime
 
 import httpx
 
-DIRECT_RSS_FEEDS: list[tuple[str, str]] = [
-    ("ข่าวสด", "https://www.khaosod.co.th/lottery/feed"),
-    ("Sanook", "https://www.sanook.com/news/lotto/rss/"),
+DIRECT_RSS_FEEDS: list[tuple[str, str, bool]] = [
+    ("ข่าวสด", "https://www.khaosod.co.th/lottery/feed", False),
+    ("The Thaiger", "https://thethaiger.com/th/feed", True),
+    ("มติชน", "https://www.matichon.co.th/lifestyle/feed", True),
+    ("สยามนิวส์", "https://www.siamnews.com/rss", True),
 ]
 USER_AGENT = (
     "Mozilla/5.0 (compatible; SalakLabBot/1.0; +https://github.com/alcoholdone/salak-lab)"
@@ -29,6 +31,11 @@ _CONTENT_NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
 _SKIP_TITLE_RE = re.compile(
     r"ตรวจหวย|ผลสลาก|ธ\.ก\.ส\.|ออมสิน|หวยลาว|หวยฮานอย|หวยยี่กี|หวยหุ้น|หวยมาเลย์|"
     r"ถูกรางวัลที่\s*1|ถูกหวย|เศรษฐีใหม่|เช็คดวงวันนี้|ดวงวันนี้|สถิติหวย"
+)
+# Positive keyword filter for general lifestyle/news feeds
+_LOTTO_KEYWORD_RE = re.compile(
+    r"เลขเด็ด|แนวทางหวย|สลากกินแบ่ง|ปฏิทินจีน|ปฏิทินคำชะโนด|หลวงปู่ศิลา|"
+    r"แม่จำเนียร|แม่น้ำหนึ่ง|ม้าสีหมอก|นกตาทิพย์|มหาทักษา|คอหวย|เลขทะเบียน|หวยงวด"
 )
 
 _THAI_MONTHS_SHORT = (
@@ -112,6 +119,7 @@ def parse_rss_xml(
     xml_text: str,
     default_publisher: str = "ข่าวหวย",
     max_age_days: int = MAX_AGE_DAYS,
+    require_lotto_keyword: bool = False,
 ) -> list[dict]:
     """Parse RSS XML (including <content:encoded>) into normalized recent tip article dicts."""
     if not xml_text:
@@ -137,6 +145,8 @@ def parse_rss_xml(
             continue
         if _SKIP_TITLE_RE.search(title):
             continue
+        if require_lotto_keyword and not _LOTTO_KEYWORD_RE.search(title):
+            continue
 
         dt = _parse_pubdate(pub_raw)
         if dt is not None and dt.astimezone(timezone.utc) < cutoff:
@@ -155,7 +165,7 @@ def parse_rss_xml(
 
 
 def fetch_thai_lottery_news_rss(
-    feeds: list[tuple[str, str]] | None = None,
+    feeds: list[tuple[str, str, bool]] | None = None,
     max_articles: int = MAX_ARTICLES,
     client: httpx.Client | None = None,
 ) -> list[dict]:
@@ -170,14 +180,16 @@ def fetch_thai_lottery_news_rss(
     collected: list[dict] = []
     seen_urls: set[str] = set()
     try:
-        for publisher, url in feeds or DIRECT_RSS_FEEDS:
+        for publisher, url, req_kw in feeds or DIRECT_RSS_FEEDS:
             try:
                 resp = client.get(url)
                 resp.raise_for_status()
             except httpx.HTTPError as exc:
                 print(f"WARN: RSS fetch failed for {publisher} ({url}): {exc}")
                 continue
-            for art in parse_rss_xml(resp.text, default_publisher=publisher):
+            for art in parse_rss_xml(
+                resp.text, default_publisher=publisher, require_lotto_keyword=req_kw
+            ):
                 if art["url"] in seen_urls:
                     continue
                 seen_urls.add(art["url"])

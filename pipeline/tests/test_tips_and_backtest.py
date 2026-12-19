@@ -10,7 +10,8 @@ from lotto_pipeline.sources.llm_extract import (
     parse_json_from_text,
 )
 from lotto_pipeline.sources.manual_tips import merge_tips_docs
-from lotto_pipeline.sources.news_rss import filter_articles_for_upcoming_draw
+from lotto_pipeline.sources.news_rss import filter_articles_for_upcoming_draw, parse_rss_xml
+from lotto_pipeline.storage import write_json_if_changed
 
 
 def test_regex_filters_thai_dates_and_years():
@@ -171,3 +172,23 @@ def test_filter_articles_for_upcoming_draw():
     assert len(kept) == 2
     assert kept[0]["title"] == "ปฏิทินหลวงปู่ศิลา งวด 2 ม.ค. 70"
     assert kept[1]["title"] == "เลขเด็ดงวดใหม่รับปีใหม่"
+
+
+def test_write_json_if_changed_ignores_timestamps(tmp_path):
+    target = tmp_path / "index.json"
+    d1 = {"generated_at": "2026-12-19T08:00:00+07:00", "next_draw": "2027-01-02"}
+    d2 = {"generated_at": "2026-12-19T20:00:00+07:00", "next_draw": "2027-01-02"}
+    d3 = {"generated_at": "2026-12-20T08:00:00+07:00", "next_draw": "2027-01-17"}
+    assert write_json_if_changed(target, d1) is True
+    assert write_json_if_changed(target, d2) is False
+    assert write_json_if_changed(target, d3) is True
+
+
+def test_parse_rss_require_lotto_keyword():
+    xml = """<rss><channel>
+      <item><title>สูตรทำอาหารเย็นวันนี้</title><link>https://example.com/1</link></item>
+      <item><title>เลขเด็ดปฏิทินหลวงปู่ศิลา งวด 2 ม.ค. 70</title><link>https://example.com/2</link></item>
+    </channel></rss>"""
+    items = parse_rss_xml(xml, default_publisher="The Thaiger", require_lotto_keyword=True)
+    assert len(items) == 1
+    assert items[0]["url"] == "https://example.com/2"
