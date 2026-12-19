@@ -9,17 +9,12 @@ from lotto_pipeline.models import CalendarDraw, YearCalendar
 # Known specific overrides where GLO announced a rescheduled date.
 # Maps nominal (year, month, day) -> (actual_date_iso, reason).
 NOMINAL_OVERRIDES: dict[tuple[int, int, int], tuple[str, str]] = {
-    # New Year's Day shifts (typically moved to Dec 30 of previous year or Jan 2)
+    # New Year's Day shifts (verified historical; future dates verified dynamically via Gemini Search)
     (2025, 1, 1): ("2025-01-02", "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค."),
     (2026, 1, 1): ("2026-01-02", "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค."),
-    (2027, 1, 1): ("2026-12-30", "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2570"),
-    # Year-end shifts in case GLO moves Dec 30 directly
-    (2025, 12, 16): ("2025-12-16", ""),
-    (2026, 12, 16): ("2026-12-16", ""),
     # 2024 Special shift examples
     (2024, 1, 1): ("2023-12-30", "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2567"),
-    (2024, 12, 16): ("2024-12-16", ""),
-    # Special historical COVID/holiday overrides if needed
+    # Special historical COVID/holiday overrides
     (2020, 4, 1): ("2020-05-16", "เลื่อนจากสถานการณ์โควิด-19"),
 }
 

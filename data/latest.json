@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T04:48:16+00:00",
+  "generated_at": "2026-12-19T12:00:43+07:00",
   "draw": {
     "draw_date": "2026-12-17",
     "status": "final",
@@ -18,9 +18,9 @@
     ]
   },
   "next_draw": {
-    "draw_date": "2026-12-30",
+    "draw_date": "2027-01-02",
     "is_rescheduled": true,
-    "reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2570"
+    "reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค."
   },
   "total_draws": 476
 }

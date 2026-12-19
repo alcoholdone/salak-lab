@@ -2,7 +2,7 @@
   "sources": [
     {
       "id": "demo-calendar-tip",
-      "name": "ตัวอย่าง: แนวทางปฏิทินสิ้นปี",
+      "name": "ตัวอย่าง: แนวทางปฏิทินปีใหม่",
       "url": "https://example.com/demo-calendar-tip",
       "is_demo": true,
       "extraction_method": "manual",
@@ -15,7 +15,7 @@
       "picks_last3": 0,
       "hits_front3": 0,
       "picks_front3": 0,
-      "latest_draw": "2026-12-30",
+      "latest_draw": "2027-01-02",
       "weight": 1.0,
       "hit_rate_last2": null
     },
@@ -34,7 +34,7 @@
       "picks_last3": 0,
       "hits_front3": 0,
       "picks_front3": 0,
-      "latest_draw": "2026-12-30",
+      "latest_draw": "2027-01-02",
       "weight": 1.0,
       "hit_rate_last2": null
     },
@@ -53,7 +53,7 @@
       "picks_last3": 0,
       "hits_front3": 0,
       "picks_front3": 0,
-      "latest_draw": "2026-12-30",
+      "latest_draw": "2027-01-02",
       "weight": 1.0,
       "hit_rate_last2": null
     }

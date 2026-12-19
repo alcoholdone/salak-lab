@@ -27,6 +27,8 @@ jobs:
           enable-cache: true
 
       - name: Run pipeline build-all
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: uv run --project pipeline lotto-pipeline build-all
 
       - name: Commit updated data if changed

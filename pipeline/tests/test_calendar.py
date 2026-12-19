@@ -12,15 +12,13 @@ def test_rescheduled_holidays_2026():
     assert dates["2026-01-17"].is_rescheduled is True
     assert "2026-05-02" in dates
     assert dates["2026-05-02"].is_rescheduled is True
-    assert "2026-12-30" in dates
-    assert dates["2026-12-30"].is_rescheduled is True
     assert "2026-06-01" in dates
     assert dates["2026-06-01"].is_rescheduled is False
 
 
 def test_next_draw_calculation():
     nxt = get_next_draw(date(2026, 12, 19))
-    assert nxt.draw_date == "2026-12-30"
+    assert nxt.draw_date == "2027-01-02"
     assert nxt.is_rescheduled is True
 
 

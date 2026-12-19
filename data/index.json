@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-19T04:48:16+00:00",
+  "generated_at": "2026-12-19T12:00:43+07:00",
   "last_final_draw": "2026-12-17",
-  "next_draw": "2026-12-30",
-  "next_draw_rescheduled_reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2570",
+  "next_draw": "2027-01-02",
+  "next_draw_rescheduled_reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค.",
   "available_years": [
     2006,
     2007,
@@ -27,5 +27,5 @@
     2026
   ],
   "total_draws": 476,
-  "latest_prediction_date": "2026-12-30"
+  "latest_prediction_date": "2027-01-02"
 }

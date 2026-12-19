@@ -1,6 +1,12 @@
+from datetime import date
+
 from lotto_pipeline.analysis.backtest import run_detailed_last2_backtest
 from lotto_pipeline.models import DrawRecord
-from lotto_pipeline.sources.llm_extract import extract_numbers_regex
+from lotto_pipeline.sources.llm_extract import (
+    _validate_next_draw_date,
+    extract_numbers_regex,
+    parse_json_from_text,
+)
 from lotto_pipeline.sources.manual_tips import merge_tips_docs
 
 
@@ -67,3 +73,19 @@ def test_detailed_last2_backtest():
     assert res["draws_evaluated"] == 30
     assert {s["id"] for s in res["signals"]} == {"freq", "hot", "gap", "month", "carry", "combined"}
     assert sum(y["draws_evaluated"] for y in res["by_year"]) == 30
+
+
+def test_parse_json_from_text_code_fence():
+    raw = 'นี่คือผลลัพธ์:\n```json\n[{"name":"แม่จำเนียร","last2":["47","74"]}]\n```'
+    parsed = parse_json_from_text(raw)
+    assert isinstance(parsed, list)
+    assert parsed[0]["name"] == "แม่จำเนียร"
+
+
+def test_validate_next_draw_date_bounds():
+    today = date(2026, 12, 19)
+    assert _validate_next_draw_date("2027-01-02", "2026-12-17", today) is True
+    assert _validate_next_draw_date("2026-12-17", "2026-12-17", today) is False  # not > last
+    assert _validate_next_draw_date("2026-12-18", "2026-12-17", today) is False  # < today
+    assert _validate_next_draw_date("2027-03-01", "2026-12-17", today) is False  # > 35 days
+    assert _validate_next_draw_date("not-a-date", "2026-12-17", today) is False

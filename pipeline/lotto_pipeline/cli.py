@@ -15,8 +15,12 @@ from lotto_pipeline.analysis.backtest import (
 from lotto_pipeline.analysis.scoring import build_prediction
 from lotto_pipeline.analysis.signals import build_all6_positional_stats, build_last2_matrix
 from lotto_pipeline.calendar import get_draws_for_year, get_next_draw
-from lotto_pipeline.models import DataIndex
-from lotto_pipeline.sources.llm_extract import extract_tips_from_articles
+from lotto_pipeline.models import CalendarDraw, DataIndex
+from lotto_pipeline.sources.llm_extract import (
+    extract_tips_from_articles,
+    fetch_tips_with_gemini_search,
+    verify_next_draw_with_gemini,
+)
 from lotto_pipeline.sources.manual_tips import (
     compute_sources_leaderboard,
     get_tips_for_draw,
@@ -124,7 +128,52 @@ def cmd_update(root: Path, today: date) -> int:
         all_draws = existing
 
     _sync_full_draws(data_dir, all_draws, include_archive_csv=False, min_year=2015)
+    finals_after = [d for d in all_draws if d.status == "final"]
+    _refresh_next_draw_online(data_dir, finals_after[-1].draw_date if finals_after else None, today)
     return 0
+
+
+def _resolve_next_draw(
+    data_dir: Path, last_final_draw: str | None, today: date
+) -> CalendarDraw:
+    """Resolve next draw date: prefer verified `data/calendar/next_draw.json` if still valid."""
+    override_path = data_dir / "calendar" / "next_draw.json"
+    if override_path.exists():
+        try:
+            raw = json.loads(override_path.read_text(encoding="utf-8"))
+            cal = CalendarDraw.model_validate(raw)
+            today_iso = today.isoformat()
+            if cal.draw_date >= today_iso and (
+                not last_final_draw or cal.draw_date > last_final_draw
+            ):
+                return cal
+        except Exception:
+            pass
+
+    next_cal = get_next_draw(today)
+    if last_final_draw and next_cal.draw_date <= last_final_draw:
+        from datetime import timedelta
+
+        next_cal = get_next_draw(today + timedelta(days=1))
+    return next_cal
+
+
+def _refresh_next_draw_online(
+    data_dir: Path, last_final_draw: str | None, today: date
+) -> CalendarDraw:
+    """Verify next draw date dynamically with Gemini Search Grounding and persist it."""
+    verified = verify_next_draw_with_gemini(last_final_draw, today)
+    if verified is not None:
+        write_json_atomic(
+            data_dir / "calendar" / "next_draw.json",
+            verified.model_dump(exclude_none=True),
+        )
+        print(
+            f"Verified next draw date via Gemini Search: {verified.draw_date} "
+            f"(rescheduled={verified.is_rescheduled}, reason={verified.reason})"
+        )
+        return verified
+    return _resolve_next_draw(data_dir, last_final_draw, today)
 
 
 def cmd_analyze(root: Path, today: date) -> int:
@@ -148,12 +197,8 @@ def cmd_analyze(root: Path, today: date) -> int:
     draws_by_date = {d.draw_date: d for d in draws}
     last_final_draw = finals[-1].draw_date if finals else None
 
-    # Determine next draw strictly after last_final_draw (and >= today)
-    next_cal = get_next_draw(today)
-    if last_final_draw and next_cal.draw_date <= last_final_draw:
-        # Move to the day after today to get next upcoming draw
-        from datetime import timedelta
-        next_cal = get_next_draw(today + timedelta(days=1))
+    # Determine next draw date (preferring dynamically verified next_draw.json)
+    next_cal = _resolve_next_draw(data_dir, last_final_draw, today)
     next_draw_date = next_cal.draw_date
 
     # Save calendars for current and next year
@@ -263,24 +308,28 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
     finals = [d for d in draws if d.status == "final"]
     last_final_draw = finals[-1].draw_date if finals else None
 
-    next_cal = get_next_draw(today)
-    if last_final_draw and next_cal.draw_date <= last_final_draw:
-        from datetime import timedelta
-        next_cal = get_next_draw(today + timedelta(days=1))
+    next_cal = _refresh_next_draw_online(data_dir, last_final_draw, today)
     next_draw_date = next_cal.draw_date
 
-    print(f"Fetching Thai lottery news RSS for upcoming draw {next_draw_date}...")
-    articles = fetch_thai_lottery_news_rss()
-    print(f"Fetched {len(articles)} recent article(s).")
-    extracted = extract_tips_from_articles(articles, next_draw_date)
-    print(f"Extracted tips from {len(extracted)} publisher(s).")
+    print(f"Fetching Thai lottery tips for upcoming draw {next_draw_date}...")
+    extracted = fetch_tips_with_gemini_search(next_draw_date)
+    note_text = f"ค้นหาและสกัดอัตโนมัติด้วย Gemini Search Grounding (งวด {next_draw_date})"
+    if extracted:
+        print(f"Gemini Search extracted tips from {len(extracted)} source(s).")
+    else:
+        print("Gemini Search unavailable or returned no tips. Falling back to RSS headline regex...")
+        articles = fetch_thai_lottery_news_rss()
+        print(f"Fetched {len(articles)} recent article(s).")
+        extracted = extract_tips_from_articles(articles, next_draw_date)
+        note_text = f"รวบรวมอัตโนมัติจากข่าว RSS ล่าสุด ({len(articles)} ข่าว)"
+        print(f"Regex fallback extracted tips from {len(extracted)} publisher(s).")
 
     if extracted:
         captured_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
         auto_doc = {
             "draw_date": next_draw_date,
             "captured_at": captured_at,
-            "note": f"รวบรวมอัตโนมัติจากข่าว RSS ล่าสุด ({len(articles)} ข่าว)",
+            "note": note_text,
             "sources": extracted,
         }
         manual_docs = load_all_manual_tips(root / "sources" / "manual")

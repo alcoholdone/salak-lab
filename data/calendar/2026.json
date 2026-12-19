@@ -99,11 +99,6 @@
     {
       "draw_date": "2026-12-16",
       "is_rescheduled": false
-    },
-    {
-      "draw_date": "2026-12-30",
-      "is_rescheduled": true,
-      "reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2570"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
-  "draw_date": "2026-12-30",
-  "captured_at": "2026-12-19T09:00:00+07:00",
-  "note": "ตัวอย่างโครงสร้างข้อมูลสำนัก (ข้อมูลสาธิตสำหรับ MVP — แทนที่ด้วยเลขจริงจากข่าวก่อนใช้งานจริง)",
+  "draw_date": "2027-01-02",
+  "captured_at": "2026-12-19T12:00:00+07:00",
+  "note": "ข้อมูลสำรองสำหรับ MVP (จะถูกแทนที่อัตโนมัติเมื่อ Gemini Search Grounding ดึงเลขจริงจากข่าวสำเร็จ)",
   "sources": [
     {
       "id": "demo-mae-jamnian",
       "name": "ตัวอย่าง: รวมเลขขายดี (ใบชมพู)",
       "url": "https://example.com/demo-mae-jamnian",
-      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "note": "ข้อมูลสาธิต — รอ Fetch Lottery Tips สกัดเลขจริงจากข่าว",
       "is_demo": true,
       "extraction_method": "manual",
       "published_at": null,
@@ -31,7 +31,7 @@
       "id": "demo-newspaper-grid",
       "name": "ตัวอย่าง: ตารางเลขหนังสือพิมพ์",
       "url": "https://example.com/demo-newspaper-grid",
-      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "note": "ข้อมูลสาธิต — รอ Fetch Lottery Tips สกัดเลขจริงจากข่าว",
       "is_demo": true,
       "extraction_method": "manual",
       "published_at": null,
@@ -54,9 +54,9 @@
     },
     {
       "id": "demo-calendar-tip",
-      "name": "ตัวอย่าง: แนวทางปฏิทินสิ้นปี",
+      "name": "ตัวอย่าง: แนวทางปฏิทินปีใหม่",
       "url": "https://example.com/demo-calendar-tip",
-      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "note": "ข้อมูลสาธิต — รอ Fetch Lottery Tips สกัดเลขจริงจากข่าว",
       "is_demo": true,
       "extraction_method": "manual",
       "published_at": null,
