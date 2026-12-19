@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BacktestDashboard } from "@/components/BacktestDashboard";
 import { DrawCalendarCard } from "@/components/DrawCalendarCard";
+import { DreamInterpreter } from "@/components/DreamInterpreter";
 import { Heatmap100 } from "@/components/Heatmap100";
 import { LottoPicker, type LottoPickerOption } from "@/components/LottoPicker";
 import { MonteCarloSimulator } from "@/components/MonteCarloSimulator";
@@ -18,9 +19,11 @@ import type { DataIndex, DetailedBacktest, DrawRecord, Last2Matrix } from "@/lib
 import { formatThaiDateShort } from "@/lib/thai-date";
 
 type StatsTab = "heatmap" | "calendar" | "backtest" | "tools";
+type ToolSubTab = "dream" | "wheel" | "sim";
 
 export default function StatsPage() {
   const [tab, setTab] = useState<StatsTab>("heatmap");
+  const [toolTab, setToolTab] = useState<ToolSubTab>("dream");
   const [index, setIndex] = useState<DataIndex | null>(null);
   const [matrix, setMatrix] = useState<Last2Matrix | null>(null);
   const [detailedBt, setDetailedBt] = useState<DetailedBacktest | null>(null);
@@ -178,9 +181,40 @@ export default function StatsPage() {
       )}
 
       {tab === "tools" && (
-        <div className="space-y-8">
-          <ThaiWheelGenerator />
-          <MonteCarloSimulator />
+        <div className="space-y-5">
+          <div
+            role="tablist"
+            aria-label="เลือกเครื่องมือ"
+            className="grid grid-cols-3 gap-1.5"
+          >
+            {(
+              [
+                ["dream", "ทำนายฝัน"],
+                ["wheel", "จัดชุดเลข"],
+                ["sim", "จำลองซื้อ"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={toolTab === id}
+                onClick={() => setToolTab(id)}
+                className={cn(
+                  "min-h-[40px] rounded-[2px] border text-xs font-semibold transition-colors",
+                  toolTab === id
+                    ? "border-stamp-red bg-stamp-red text-paper"
+                    : "border-rule-strong bg-paper text-ink-muted hover:bg-paper-alt hover:text-ink"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {toolTab === "dream" && <DreamInterpreter matrix={matrix} />}
+          {toolTab === "wheel" && <ThaiWheelGenerator />}
+          {toolTab === "sim" && <MonteCarloSimulator />}
         </div>
       )}
 
