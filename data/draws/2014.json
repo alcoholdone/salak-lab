@@ -1,0 +1,386 @@
+[
+  {
+    "draw_date": "2014-01-16",
+    "status": "final",
+    "first": "306902",
+    "front3": [],
+    "last3": [
+      "077",
+      "149",
+      "242",
+      "510"
+    ],
+    "last2": "52",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-02-01",
+    "status": "final",
+    "first": "180149",
+    "front3": [],
+    "last3": [
+      "406",
+      "492",
+      "888",
+      "976"
+    ],
+    "last2": "95",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-02-16",
+    "status": "final",
+    "first": "384245",
+    "front3": [],
+    "last3": [
+      "074",
+      "397",
+      "521",
+      "530"
+    ],
+    "last2": "01",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-03-01",
+    "status": "final",
+    "first": "906318",
+    "front3": [],
+    "last3": [
+      "116",
+      "537",
+      "753",
+      "798"
+    ],
+    "last2": "35",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-03-16",
+    "status": "final",
+    "first": "531404",
+    "front3": [],
+    "last3": [
+      "250",
+      "305",
+      "400",
+      "904"
+    ],
+    "last2": "79",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-04-01",
+    "status": "final",
+    "first": "028866",
+    "front3": [],
+    "last3": [
+      "186",
+      "499",
+      "835",
+      "938"
+    ],
+    "last2": "95",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-04-16",
+    "status": "final",
+    "first": "153406",
+    "front3": [],
+    "last3": [
+      "013",
+      "344",
+      "355",
+      "634"
+    ],
+    "last2": "26",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-05-02",
+    "status": "final",
+    "first": "103297",
+    "front3": [],
+    "last3": [
+      "143",
+      "158",
+      "673",
+      "797"
+    ],
+    "last2": "52",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-05-16",
+    "status": "final",
+    "first": "087523",
+    "front3": [],
+    "last3": [
+      "112",
+      "150",
+      "246",
+      "505"
+    ],
+    "last2": "20",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-06-01",
+    "status": "final",
+    "first": "781198",
+    "front3": [],
+    "last3": [
+      "160",
+      "324",
+      "409",
+      "636"
+    ],
+    "last2": "18",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-06-16",
+    "status": "final",
+    "first": "673920",
+    "front3": [],
+    "last3": [
+      "140",
+      "158",
+      "576",
+      "639"
+    ],
+    "last2": "95",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-07-01",
+    "status": "final",
+    "first": "378477",
+    "front3": [],
+    "last3": [
+      "123",
+      "271",
+      "441",
+      "864"
+    ],
+    "last2": "39",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-07-16",
+    "status": "final",
+    "first": "468728",
+    "front3": [],
+    "last3": [
+      "104",
+      "117",
+      "205",
+      "944"
+    ],
+    "last2": "45",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-08-01",
+    "status": "final",
+    "first": "766391",
+    "front3": [],
+    "last3": [
+      "349",
+      "576",
+      "623",
+      "637"
+    ],
+    "last2": "82",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-08-16",
+    "status": "final",
+    "first": "662842",
+    "front3": [],
+    "last3": [
+      "187",
+      "633",
+      "639",
+      "912"
+    ],
+    "last2": "91",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-09-01",
+    "status": "final",
+    "first": "856763",
+    "front3": [],
+    "last3": [
+      "308",
+      "477",
+      "490",
+      "912"
+    ],
+    "last2": "22",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-09-16",
+    "status": "final",
+    "first": "772269",
+    "front3": [],
+    "last3": [
+      "112",
+      "257",
+      "342",
+      "790"
+    ],
+    "last2": "35",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-10-01",
+    "status": "final",
+    "first": "375615",
+    "front3": [],
+    "last3": [
+      "086",
+      "159",
+      "251",
+      "520"
+    ],
+    "last2": "44",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-10-16",
+    "status": "final",
+    "first": "656409",
+    "front3": [],
+    "last3": [
+      "647",
+      "784",
+      "848",
+      "910"
+    ],
+    "last2": "94",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-11-01",
+    "status": "final",
+    "first": "206608",
+    "front3": [],
+    "last3": [
+      "203",
+      "607",
+      "855",
+      "979"
+    ],
+    "last2": "44",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-11-16",
+    "status": "final",
+    "first": "479804",
+    "front3": [],
+    "last3": [
+      "179",
+      "422",
+      "480",
+      "709"
+    ],
+    "last2": "25",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-12-01",
+    "status": "final",
+    "first": "480449",
+    "front3": [],
+    "last3": [
+      "161",
+      "380",
+      "580",
+      "820"
+    ],
+    "last2": "11",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-12-16",
+    "status": "final",
+    "first": "948354",
+    "front3": [],
+    "last3": [
+      "080",
+      "763",
+      "775",
+      "901"
+    ],
+    "last2": "90",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2014-12-30",
+    "status": "final",
+    "first": "461704",
+    "front3": [],
+    "last3": [
+      "535",
+      "853",
+      "950",
+      "982"
+    ],
+    "last2": "57",
+    "sources": [
+      "heart-csv"
+    ]
+  }
+]

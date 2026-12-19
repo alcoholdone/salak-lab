@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-lotto.local/schemas/draw.schema.json",
+  "title": "Thai Lottery Draw",
+  "type": "object",
+  "required": ["draw_date", "status", "first", "front3", "last3", "last2", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "draw_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["scheduled", "partial", "final", "unverified"]
+    },
+    "first": {
+      "type": "string",
+      "pattern": "^(\\d{6}|)$"
+    },
+    "front3": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^\\d{3}$" }
+    },
+    "last3": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^\\d{3}$" }
+    },
+    "last2": {
+      "type": "string",
+      "pattern": "^(\\d{2}|)$"
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

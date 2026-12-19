@@ -1,0 +1,410 @@
+[
+  {
+    "draw_date": "2026-01-02",
+    "status": "final",
+    "first": "837706",
+    "front3": [
+      "347",
+      "694"
+    ],
+    "last3": [
+      "288",
+      "765"
+    ],
+    "last2": "16",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-01-17",
+    "status": "final",
+    "first": "878972",
+    "front3": [
+      "299",
+      "815"
+    ],
+    "last3": [
+      "363",
+      "662"
+    ],
+    "last2": "02",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-02-01",
+    "status": "final",
+    "first": "174629",
+    "front3": [
+      "195",
+      "917"
+    ],
+    "last3": [
+      "041",
+      "408"
+    ],
+    "last2": "48",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-02-16",
+    "status": "final",
+    "first": "340563",
+    "front3": [
+      "241",
+      "527"
+    ],
+    "last3": [
+      "169",
+      "578"
+    ],
+    "last2": "07",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-03-01",
+    "status": "final",
+    "first": "820866",
+    "front3": [
+      "054",
+      "479"
+    ],
+    "last3": [
+      "068",
+      "837"
+    ],
+    "last2": "06",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-03-16",
+    "status": "final",
+    "first": "833009",
+    "front3": [
+      "510",
+      "983"
+    ],
+    "last3": [
+      "439",
+      "954"
+    ],
+    "last2": "64",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-04-01",
+    "status": "final",
+    "first": "292514",
+    "front3": [
+      "113",
+      "406"
+    ],
+    "last3": [
+      "098",
+      "851"
+    ],
+    "last2": "47",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-04-16",
+    "status": "final",
+    "first": "309612",
+    "front3": [
+      "108",
+      "355"
+    ],
+    "last3": [
+      "424",
+      "868"
+    ],
+    "last2": "77",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-05-02",
+    "status": "final",
+    "first": "536077",
+    "front3": [
+      "267",
+      "318"
+    ],
+    "last3": [
+      "065",
+      "153"
+    ],
+    "last2": "43",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-05-16",
+    "status": "final",
+    "first": "107387",
+    "front3": [
+      "091",
+      "298"
+    ],
+    "last3": [
+      "602",
+      "716"
+    ],
+    "last2": "08",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-06-01",
+    "status": "final",
+    "first": "173770",
+    "front3": [
+      "415",
+      "848"
+    ],
+    "last3": [
+      "410",
+      "938"
+    ],
+    "last2": "95",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-06-16",
+    "status": "final",
+    "first": "287184",
+    "front3": [
+      "434",
+      "758"
+    ],
+    "last3": [
+      "007",
+      "721"
+    ],
+    "last2": "48",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-07-01",
+    "status": "final",
+    "first": "751495",
+    "front3": [
+      "001",
+      "980"
+    ],
+    "last3": [
+      "304",
+      "531"
+    ],
+    "last2": "62",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-07-16",
+    "status": "final",
+    "first": "639214",
+    "front3": [
+      "683",
+      "709"
+    ],
+    "last3": [
+      "427",
+      "746"
+    ],
+    "last2": "71",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-08-01",
+    "status": "final",
+    "first": "932479",
+    "front3": [
+      "413",
+      "672"
+    ],
+    "last3": [
+      "039",
+      "154"
+    ],
+    "last2": "69",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-08-16",
+    "status": "final",
+    "first": "004615",
+    "front3": [
+      "429",
+      "731"
+    ],
+    "last3": [
+      "094",
+      "937"
+    ],
+    "last2": "53",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-09-01",
+    "status": "final",
+    "first": "417212",
+    "front3": [
+      "257",
+      "346"
+    ],
+    "last3": [
+      "136",
+      "740"
+    ],
+    "last2": "04",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-09-16",
+    "status": "final",
+    "first": "730640",
+    "front3": [
+      "060",
+      "521"
+    ],
+    "last3": [
+      "041",
+      "266"
+    ],
+    "last2": "64",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-10-01",
+    "status": "final",
+    "first": "402701",
+    "front3": [
+      "791",
+      "912"
+    ],
+    "last3": [
+      "058",
+      "396"
+    ],
+    "last2": "70",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-10-16",
+    "status": "final",
+    "first": "011781",
+    "front3": [
+      "392",
+      "402"
+    ],
+    "last3": [
+      "171",
+      "255"
+    ],
+    "last2": "48",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-11-01",
+    "status": "final",
+    "first": "423224",
+    "front3": [
+      "300",
+      "950"
+    ],
+    "last3": [
+      "393",
+      "804"
+    ],
+    "last2": "85",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-11-16",
+    "status": "final",
+    "first": "645654",
+    "front3": [
+      "101",
+      "938"
+    ],
+    "last3": [
+      "106",
+      "782"
+    ],
+    "last2": "06",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-12-01",
+    "status": "final",
+    "first": "272375",
+    "front3": [
+      "276",
+      "866"
+    ],
+    "last3": [
+      "417",
+      "792"
+    ],
+    "last2": "83",
+    "sources": [
+      "glo"
+    ]
+  },
+  {
+    "draw_date": "2026-12-17",
+    "status": "final",
+    "first": "605203",
+    "front3": [
+      "062",
+      "766"
+    ],
+    "last3": [
+      "703",
+      "747"
+    ],
+    "last2": "01",
+    "sources": [
+      "glo"
+    ]
+  }
+]

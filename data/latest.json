@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-19T10:16:52+07:00",
+  "draw": {
+    "draw_date": "2026-12-17",
+    "status": "final",
+    "first": "605203",
+    "front3": [
+      "062",
+      "766"
+    ],
+    "last3": [
+      "703",
+      "747"
+    ],
+    "last2": "01",
+    "sources": [
+      "glo"
+    ]
+  },
+  "next_draw": {
+    "draw_date": "2026-12-30",
+    "is_rescheduled": true,
+    "reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค. 2570"
+  },
+  "total_draws": 476
+}

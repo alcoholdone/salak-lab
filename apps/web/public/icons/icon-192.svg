@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#F4EFE4"/>
+  <rect x="14" y="14" width="164" height="164" fill="none" stroke="#1C1B19" stroke-width="4"/>
+  <rect x="24" y="24" width="144" height="144" fill="none" stroke="#B3261E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="96" y="114" text-anchor="middle" font-family="monospace" font-weight="700" font-size="68" fill="#B3261E">88</text>
+  <text x="96" y="148" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="18" fill="#1C1B19">MY-LOTTO</text>
+</svg>

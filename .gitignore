@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+pipeline/.venv/
+.venv/
+
+# Next.js build outputs
+apps/web/.next/
+apps/web/out/
+apps/web/public/data/
+apps/web/public/.nojekyll
+apps/web/tsconfig.tsbuildinfo
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env & local secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp

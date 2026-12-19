@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-lotto.local/schemas/prediction.schema.json",
+  "title": "Thai Lottery Prediction",
+  "type": "object",
+  "required": ["draw_date", "generated_at", "model_version", "weights", "prizes", "backtest"],
+  "additionalProperties": false,
+  "properties": {
+    "draw_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string" },
+    "model_version": { "type": "string" },
+    "weights": {
+      "type": "object",
+      "required": ["stats", "consensus"],
+      "additionalProperties": false,
+      "properties": {
+        "stats": { "type": "number", "minimum": 0, "maximum": 1 },
+        "consensus": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "prizes": {
+      "type": "object",
+      "required": ["last2", "last3", "front3", "first6", "first6_positional", "tier1to5", "tier1to5_positional"],
+      "additionalProperties": false,
+      "properties": {
+        "last2": { "type": "array", "items": { "$ref": "#/$defs/topItem" } },
+        "last3": { "type": "array", "items": { "$ref": "#/$defs/topItem" } },
+        "front3": { "type": "array", "items": { "$ref": "#/$defs/topItem" } },
+        "first6": { "type": "array", "items": { "$ref": "#/$defs/topItem" } },
+        "first6_positional": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/positionTop" }
+        },
+        "tier1to5": { "type": "array", "items": { "$ref": "#/$defs/topItem" } },
+        "tier1to5_positional": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/positionTop" }
+        }
+      }
+    },
+    "backtest": {
+      "type": "object",
+      "required": ["last2", "last3", "front3", "tier1to5"],
+      "additionalProperties": false,
+      "properties": {
+        "last2": { "$ref": "#/$defs/backtestMetric" },
+        "last3": { "$ref": "#/$defs/backtestMetric" },
+        "front3": { "$ref": "#/$defs/backtestMetric" },
+        "tier1to5": { "$ref": "#/$defs/backtestMetric" }
+      }
+    }
+  },
+  "$defs": {
+    "positionTop": {
+      "type": "object",
+      "required": ["position", "label", "digits"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "label": { "type": "string" },
+        "digits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["digit", "score"],
+            "additionalProperties": false,
+            "properties": {
+              "digit": { "type": "string", "pattern": "^\\d$" },
+              "score": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    },
+    "topItem": {
+      "type": "object",
+      "required": ["number", "score", "stats_score", "consensus_score", "signals", "last_seen_date", "gap", "mean_gap", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "string" },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "stats_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "consensus_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "signals": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "last_seen_date": { "type": ["string", "null"] },
+        "gap": { "type": ["integer", "null"] },
+        "mean_gap": { "type": ["number", "null"] },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "backtestMetric": {
+      "type": "object",
+      "required": ["draws_evaluated", "hits_top5", "hit_rate", "baseline_rate"],
+      "additionalProperties": false,
+      "properties": {
+        "draws_evaluated": { "type": "integer", "minimum": 0 },
+        "hits_top5": { "type": "integer", "minimum": 0 },
+        "hit_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "baseline_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

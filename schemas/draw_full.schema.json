@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-lotto.local/schemas/draw_full.schema.json",
+  "title": "Thai Lottery Full Draw (All 168 6-digit Prizes)",
+  "type": "object",
+  "required": [
+    "draw_date",
+    "first",
+    "near1",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "front3",
+    "last3",
+    "last2",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "draw_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "first": { "type": "string", "pattern": "^\\d{6}$" },
+    "near1": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6}$" } },
+    "second": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6}$" } },
+    "third": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6}$" } },
+    "fourth": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6}$" } },
+    "fifth": { "type": "array", "items": { "type": "string", "pattern": "^\\d{6}$" } },
+    "front3": { "type": "array", "items": { "type": "string", "pattern": "^\\d{3}$" } },
+    "last3": { "type": "array", "items": { "type": "string", "pattern": "^\\d{3}$" } },
+    "last2": { "type": "string", "pattern": "^\\d{2}$" },
+    "sources": { "type": "array", "items": { "type": "string" } }
+  }
+}

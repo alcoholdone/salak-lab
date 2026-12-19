@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4efe4, #151412);
+  --paper-alt: light-dark(#ebe4d3, #1e1c19);
+  --ink: light-dark(#1c1b19, #ece6d8);
+  --ink-muted: light-dark(#59554c, #a9a295);
+  --stamp-red: light-dark(#b3261e, #e05a51);
+  --ticket-green: light-dark(#2f5d50, #5da490);
+  --ticket-green-ink: light-dark(#f4efe4, #111312);
+  --rule: light-dark(rgba(28, 27, 25, 0.16), rgba(236, 230, 216, 0.18));
+  --rule-strong: light-dark(rgba(28, 27, 25, 0.65), rgba(236, 230, 216, 0.55));
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-stamp-red: var(--stamp-red);
+  --color-ticket-green: var(--ticket-green);
+  --color-ticket-green-ink: var(--ticket-green-ink);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --font-sans: var(--font-anuphan), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-anuphan), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Newspaper double horizontal rule under section titles */
+.double-rule {
+  border-bottom: 3px double var(--rule-strong);
+}
+
+/* Authentic tilted rubber stamp badge */
+.stamp-badge {
+  display: inline-block;
+  border: 2px solid var(--stamp-red);
+  color: var(--stamp-red);
+  border-radius: 2px;
+  padding: 2px 8px;
+  transform: rotate(-2deg);
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+/* Native bottom sheet modal dialog with scroll containment */
+dialog.bottom-sheet {
+  margin: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 4px 4px 0 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 640px) {
+  dialog.bottom-sheet {
+    margin: auto;
+    max-width: 480px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+  }
+}
+
+dialog.bottom-sheet:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.bottom-sheet::backdrop {
+  background-color: rgba(20, 19, 17, 0.58);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Skeleton print lines */
+.print-skeleton {
+  background-color: var(--paper-alt);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .print-skeleton {
+    animation: paper-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes paper-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Native range input themed to ticket-green */
+input[type="range"].lotto-range {
+  accent-color: var(--ticket-green);
+}
+
+/* Dark mode toggle icon branching based on meta + system preference */
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: inline-flex; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "draw_date": "2022-01-17",
+    "status": "final",
+    "first": "880159",
+    "front3": [
+      "731",
+      "786"
+    ],
+    "last3": [
+      "119",
+      "529"
+    ],
+    "last2": "92",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-02-01",
+    "status": "final",
+    "first": "944308",
+    "front3": [
+      "061",
+      "942"
+    ],
+    "last3": [
+      "485",
+      "509"
+    ],
+    "last2": "30",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-02-17",
+    "status": "final",
+    "first": "098597",
+    "front3": [
+      "085",
+      "644"
+    ],
+    "last3": [
+      "592",
+      "816"
+    ],
+    "last2": "57",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-03-01",
+    "status": "final",
+    "first": "061905",
+    "front3": [
+      "236",
+      "834"
+    ],
+    "last3": [
+      "234",
+      "691"
+    ],
+    "last2": "07",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-03-16",
+    "status": "final",
+    "first": "737867",
+    "front3": [
+      "349",
+      "985"
+    ],
+    "last3": [
+      "788",
+      "989"
+    ],
+    "last2": "03",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-04-01",
+    "status": "final",
+    "first": "970618",
+    "front3": [
+      "391",
+      "738"
+    ],
+    "last3": [
+      "578",
+      "870"
+    ],
+    "last2": "10",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-04-16",
+    "status": "final",
+    "first": "395919",
+    "front3": [
+      "289",
+      "859"
+    ],
+    "last3": [
+      "413",
+      "508"
+    ],
+    "last2": "58",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-05-02",
+    "status": "final",
+    "first": "658642",
+    "front3": [
+      "518",
+      "778"
+    ],
+    "last3": [
+      "041",
+      "325"
+    ],
+    "last2": "09",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-05-16",
+    "status": "final",
+    "first": "155012",
+    "front3": [
+      "247",
+      "736"
+    ],
+    "last3": [
+      "236",
+      "540"
+    ],
+    "last2": "06",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-06-01",
+    "status": "final",
+    "first": "319196",
+    "front3": [
+      "679",
+      "817"
+    ],
+    "last3": [
+      "213",
+      "652"
+    ],
+    "last2": "02",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-06-16",
+    "status": "final",
+    "first": "361807",
+    "front3": [
+      "285",
+      "549"
+    ],
+    "last3": [
+      "106",
+      "228"
+    ],
+    "last2": "92",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-07-01",
+    "status": "final",
+    "first": "981417",
+    "front3": [
+      "242",
+      "287"
+    ],
+    "last3": [
+      "002",
+      "542"
+    ],
+    "last2": "61",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-07-16",
+    "status": "final",
+    "first": "620405",
+    "front3": [
+      "159",
+      "834"
+    ],
+    "last3": [
+      "061",
+      "279"
+    ],
+    "last2": "53",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-08-01",
+    "status": "final",
+    "first": "436594",
+    "front3": [
+      "266",
+      "893"
+    ],
+    "last3": [
+      "282",
+      "447"
+    ],
+    "last2": "14",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-08-16",
+    "status": "final",
+    "first": "331583",
+    "front3": [
+      "271",
+      "300"
+    ],
+    "last3": [
+      "284",
+      "876"
+    ],
+    "last2": "42",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-09-01",
+    "status": "final",
+    "first": "929332",
+    "front3": [
+      "298",
+      "725"
+    ],
+    "last3": [
+      "210",
+      "604"
+    ],
+    "last2": "83",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-09-16",
+    "status": "final",
+    "first": "943703",
+    "front3": [
+      "540",
+      "971"
+    ],
+    "last3": [
+      "432",
+      "631"
+    ],
+    "last2": "75",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-10-01",
+    "status": "final",
+    "first": "484669",
+    "front3": [
+      "206",
+      "996"
+    ],
+    "last3": [
+      "194",
+      "278"
+    ],
+    "last2": "50",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-10-16",
+    "status": "final",
+    "first": "613106",
+    "front3": [
+      "037",
+      "158"
+    ],
+    "last3": [
+      "606",
+      "799"
+    ],
+    "last2": "15",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-11-01",
+    "status": "final",
+    "first": "913106",
+    "front3": [
+      "722",
+      "839"
+    ],
+    "last3": [
+      "343",
+      "922"
+    ],
+    "last2": "70",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-11-16",
+    "status": "final",
+    "first": "121789",
+    "front3": [
+      "532",
+      "722"
+    ],
+    "last3": [
+      "157",
+      "973"
+    ],
+    "last2": "64",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-12-01",
+    "status": "final",
+    "first": "375805",
+    "front3": [
+      "170",
+      "786"
+    ],
+    "last3": [
+      "409",
+      "421"
+    ],
+    "last2": "08",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-12-16",
+    "status": "final",
+    "first": "845093",
+    "front3": [
+      "411",
+      "912"
+    ],
+    "last3": [
+      "593",
+      "855"
+    ],
+    "last2": "14",
+    "sources": [
+      "heart-csv"
+    ]
+  },
+  {
+    "draw_date": "2022-12-30",
+    "status": "final",
+    "first": "157196",
+    "front3": [
+      "007",
+      "522"
+    ],
+    "last3": [
+      "250",
+      "425"
+    ],
+    "last2": "58",
+    "sources": [
+      "heart-csv"
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "draw_date": "2026-12-30",
+  "captured_at": "2026-12-19T09:00:00+07:00",
+  "note": "ตัวอย่างโครงสร้างข้อมูลสำนัก (ข้อมูลสาธิตสำหรับ MVP — แทนที่ด้วยเลขจริงจากข่าวก่อนใช้งานจริง)",
+  "sources": [
+    {
+      "id": "demo-mae-jamnian",
+      "name": "ตัวอย่าง: รวมเลขขายดี (ใบชมพู)",
+      "url": "https://example.com/demo-mae-jamnian",
+      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "is_demo": true,
+      "extraction_method": "manual",
+      "published_at": null,
+      "numbers": {
+        "last2": [
+          "29",
+          "69",
+          "25",
+          "70",
+          "89"
+        ],
+        "last3": [
+          "269",
+          "570"
+        ],
+        "front3": [],
+        "first6": []
+      }
+    },
+    {
+      "id": "demo-newspaper-grid",
+      "name": "ตัวอย่าง: ตารางเลขหนังสือพิมพ์",
+      "url": "https://example.com/demo-newspaper-grid",
+      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "is_demo": true,
+      "extraction_method": "manual",
+      "published_at": null,
+      "numbers": {
+        "last2": [
+          "29",
+          "47",
+          "68",
+          "92"
+        ],
+        "last3": [
+          "472",
+          "269"
+        ],
+        "front3": [
+          "125"
+        ],
+        "first6": []
+      }
+    },
+    {
+      "id": "demo-calendar-tip",
+      "name": "ตัวอย่าง: แนวทางปฏิทินสิ้นปี",
+      "url": "https://example.com/demo-calendar-tip",
+      "note": "ข้อมูลสาธิตสำหรับทดสอบระบบ Consensus และหน้าสำนัก",
+      "is_demo": true,
+      "extraction_method": "manual",
+      "published_at": null,
+      "numbers": {
+        "last2": [
+          "69",
+          "96",
+          "47",
+          "05"
+        ],
+        "last3": [
+          "570",
+          "905"
+        ],
+        "front3": [
+          "309"
+        ],
+        "first6": []
+      }
+    }
+  ]
+}

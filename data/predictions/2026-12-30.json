@@ -1,0 +1,722 @@
+{
+  "draw_date": "2026-12-30",
+  "generated_at": "2026-12-19T10:16:52+07:00",
+  "model_version": "1.0.0",
+  "weights": {
+    "stats": 0.7,
+    "consensus": 0.3
+  },
+  "prizes": {
+    "last2": [
+      {
+        "number": "69",
+        "score": 79.4,
+        "stats_score": 57.2,
+        "consensus_score": 97.9,
+        "signals": {
+          "freq": 1.07,
+          "hot": 1.341,
+          "gap": -0.941,
+          "month": -0.818,
+          "carry": -0.692,
+          "consensus": 4.495
+        },
+        "last_seen_date": "2026-08-01",
+        "gap": 9,
+        "mean_gap": 72.0,
+        "sources": [
+          "demo-mae-jamnian",
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "05",
+        "score": 75.6,
+        "stats_score": 70.2,
+        "consensus_score": 85.5,
+        "signals": {
+          "freq": 1.548,
+          "hot": -0.549,
+          "gap": 1.675,
+          "month": 2.053,
+          "carry": 1.082,
+          "consensus": 2.091
+        },
+        "last_seen_date": "2021-04-01",
+        "gap": 137,
+        "mean_gap": 64.0,
+        "sources": [
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "29",
+        "score": 73.8,
+        "stats_score": 46.1,
+        "consensus_score": 97.9,
+        "signals": {
+          "freq": 0.115,
+          "hot": -0.549,
+          "gap": 0.668,
+          "month": -0.818,
+          "carry": -0.692,
+          "consensus": 4.495
+        },
+        "last_seen_date": "2021-07-01",
+        "gap": 131,
+        "mean_gap": 96.0,
+        "sources": [
+          "demo-mae-jamnian",
+          "demo-newspaper-grid"
+        ]
+      },
+      {
+        "number": "47",
+        "score": 72.6,
+        "stats_score": 44.0,
+        "consensus_score": 97.9,
+        "signals": {
+          "freq": -0.363,
+          "hot": 0.612,
+          "gap": -0.911,
+          "month": -0.818,
+          "carry": -0.692,
+          "consensus": 4.495
+        },
+        "last_seen_date": "2026-04-01",
+        "gap": 17,
+        "mean_gap": 115.2,
+        "sources": [
+          "demo-newspaper-grid",
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "06",
+        "score": 71.6,
+        "stats_score": 80.7,
+        "consensus_score": 43.4,
+        "signals": {
+          "freq": 2.503,
+          "hot": 4.038,
+          "gap": -1.053,
+          "month": -0.818,
+          "carry": 1.082,
+          "consensus": -0.312
+        },
+        "last_seen_date": "2026-11-16",
+        "gap": 2,
+        "mean_gap": 52.4,
+        "sources": []
+      }
+    ],
+    "last3": [
+      {
+        "number": "570",
+        "score": 98.6,
+        "stats_score": 68.3,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": 2.288,
+          "hot": -0.256,
+          "gap": 1.268,
+          "month": -0.416,
+          "carry": 1.209,
+          "consensus": 19.976
+        },
+        "last_seen_date": "2016-11-16",
+        "gap": 240,
+        "mean_gap": 165.0,
+        "sources": [
+          "demo-mae-jamnian",
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "269",
+        "score": 98.6,
+        "stats_score": 37.2,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.316,
+          "hot": -0.221,
+          "gap": -1.427,
+          "month": -0.416,
+          "carry": -1.44,
+          "consensus": 19.976
+        },
+        "last_seen_date": "2023-05-02",
+        "gap": 87,
+        "mean_gap": 412.5,
+        "sources": [
+          "demo-mae-jamnian",
+          "demo-newspaper-grid"
+        ]
+      },
+      {
+        "number": "472",
+        "score": 93.3,
+        "stats_score": 53.6,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": 0.552,
+          "hot": -0.256,
+          "gap": 0.062,
+          "month": -0.416,
+          "carry": 1.209,
+          "consensus": 9.958
+        },
+        "last_seen_date": "2016-08-01",
+        "gap": 247,
+        "mean_gap": 275.0,
+        "sources": [
+          "demo-newspaper-grid"
+        ]
+      },
+      {
+        "number": "905",
+        "score": 91.4,
+        "stats_score": 43.6,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -1.184,
+          "hot": -0.256,
+          "gap": 1.072,
+          "month": -0.416,
+          "carry": -0.115,
+          "consensus": 9.958
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": 349.0,
+        "sources": [
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "703",
+        "score": 87.8,
+        "stats_score": 94.5,
+        "consensus_score": 48.7,
+        "signals": {
+          "freq": 2.288,
+          "hot": 8.738,
+          "gap": -1.884,
+          "month": 2.151,
+          "carry": 2.534,
+          "consensus": -0.06
+        },
+        "last_seen_date": "2026-12-17",
+        "gap": 0,
+        "mean_gap": 165.0,
+        "sources": []
+      }
+    ],
+    "front3": [
+      {
+        "number": "125",
+        "score": 98.6,
+        "stats_score": 44.6,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.723,
+          "hot": -0.261,
+          "gap": 0.471,
+          "month": -0.262,
+          "carry": -0.115,
+          "consensus": 22.338
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": 500.0,
+        "sources": [
+          "demo-newspaper-grid"
+        ]
+      },
+      {
+        "number": "309",
+        "score": 98.6,
+        "stats_score": 44.6,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.723,
+          "hot": -0.261,
+          "gap": 0.471,
+          "month": -0.262,
+          "carry": -0.115,
+          "consensus": 22.338
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": 500.0,
+        "sources": [
+          "demo-calendar-tip"
+        ]
+      },
+      {
+        "number": "766",
+        "score": 84.4,
+        "stats_score": 91.9,
+        "consensus_score": 49.0,
+        "signals": {
+          "freq": 1.954,
+          "hot": 7.574,
+          "gap": -2.722,
+          "month": 3.702,
+          "carry": 1.209,
+          "consensus": -0.045
+        },
+        "last_seen_date": "2026-12-17",
+        "gap": 0,
+        "mean_gap": 256.7,
+        "sources": []
+      },
+      {
+        "number": "062",
+        "score": 82.2,
+        "stats_score": 90.0,
+        "consensus_score": 49.0,
+        "signals": {
+          "freq": 0.616,
+          "hot": 7.574,
+          "gap": -2.722,
+          "month": 3.702,
+          "carry": 2.534,
+          "consensus": -0.045
+        },
+        "last_seen_date": "2026-12-17",
+        "gap": 0,
+        "mean_gap": 385.0,
+        "sources": []
+      },
+      {
+        "number": "912",
+        "score": 82.1,
+        "stats_score": 89.9,
+        "consensus_score": 49.0,
+        "signals": {
+          "freq": 3.292,
+          "hot": 5.51,
+          "gap": -2.568,
+          "month": 3.702,
+          "carry": -0.115,
+          "consensus": -0.045
+        },
+        "last_seen_date": "2026-10-01",
+        "gap": 5,
+        "mean_gap": 192.5,
+        "sources": []
+      }
+    ],
+    "first6": [
+      {
+        "number": "401304",
+        "score": 82.2,
+        "stats_score": 82.2,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.288,
+          "freq": 0.115,
+          "hot": 2.706,
+          "month": 0.148
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "201304",
+        "score": 81.7,
+        "stats_score": 81.7,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.256,
+          "freq": 0.117,
+          "hot": 2.62,
+          "month": 0.142
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "411304",
+        "score": 81.5,
+        "stats_score": 81.5,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.243,
+          "freq": 0.117,
+          "hot": 2.409,
+          "month": 0.145
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "501304",
+        "score": 81.4,
+        "stats_score": 81.4,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.24,
+          "freq": 0.118,
+          "hot": 2.403,
+          "month": 0.148
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "401604",
+        "score": 81.1,
+        "stats_score": 81.1,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.224,
+          "freq": 0.114,
+          "hot": 2.919,
+          "month": 0.132
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      }
+    ],
+    "first6_positional": [
+      {
+        "position": 1,
+        "label": "หลักแสน",
+        "digits": [
+          {
+            "digit": "4",
+            "score": 64.9
+          },
+          {
+            "digit": "2",
+            "score": 61.1
+          },
+          {
+            "digit": "5",
+            "score": 59.2
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "หลักหมื่น",
+        "digits": [
+          {
+            "digit": "0",
+            "score": 72.8
+          },
+          {
+            "digit": "1",
+            "score": 68.0
+          },
+          {
+            "digit": "3",
+            "score": 62.9
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "หลักพัน",
+        "digits": [
+          {
+            "digit": "1",
+            "score": 78.6
+          },
+          {
+            "digit": "5",
+            "score": 68.5
+          },
+          {
+            "digit": "3",
+            "score": 56.7
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "หลักร้อย",
+        "digits": [
+          {
+            "digit": "3",
+            "score": 71.5
+          },
+          {
+            "digit": "6",
+            "score": 64.4
+          },
+          {
+            "digit": "2",
+            "score": 60.8
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "label": "หลักสิบ",
+        "digits": [
+          {
+            "digit": "0",
+            "score": 79.7
+          },
+          {
+            "digit": "1",
+            "score": 64.7
+          },
+          {
+            "digit": "7",
+            "score": 60.2
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "label": "หลักหน่วย",
+        "digits": [
+          {
+            "digit": "4",
+            "score": 79.9
+          },
+          {
+            "digit": "7",
+            "score": 63.9
+          },
+          {
+            "digit": "5",
+            "score": 61.0
+          }
+        ]
+      }
+    ],
+    "tier1to5": [
+      {
+        "number": "486401",
+        "score": 78.1,
+        "stats_score": 78.1,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.069,
+          "freq": 0.102,
+          "hot": 291.805,
+          "month": 0.103
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "416401",
+        "score": 78.0,
+        "stats_score": 78.0,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.065,
+          "freq": 0.102,
+          "hot": 288.545,
+          "month": 0.103
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "406401",
+        "score": 77.4,
+        "stats_score": 77.4,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.034,
+          "freq": 0.102,
+          "hot": 292.278,
+          "month": 0.101
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "286401",
+        "score": 77.2,
+        "stats_score": 77.2,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.026,
+          "freq": 0.102,
+          "hot": 286.839,
+          "month": 0.103
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      },
+      {
+        "number": "216401",
+        "score": 77.1,
+        "stats_score": 77.1,
+        "consensus_score": 0.0,
+        "signals": {
+          "positional": 1.022,
+          "freq": 0.102,
+          "hot": 283.579,
+          "month": 0.103
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": null,
+        "sources": []
+      }
+    ],
+    "tier1to5_positional": [
+      {
+        "position": 1,
+        "label": "หลักแสน",
+        "digits": [
+          {
+            "digit": "4",
+            "score": 70.7
+          },
+          {
+            "digit": "2",
+            "score": 66.0
+          },
+          {
+            "digit": "8",
+            "score": 59.1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "หลักหมื่น",
+        "digits": [
+          {
+            "digit": "8",
+            "score": 64.5
+          },
+          {
+            "digit": "1",
+            "score": 64.0
+          },
+          {
+            "digit": "0",
+            "score": 60.3
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "หลักพัน",
+        "digits": [
+          {
+            "digit": "6",
+            "score": 77.1
+          },
+          {
+            "digit": "9",
+            "score": 68.0
+          },
+          {
+            "digit": "3",
+            "score": 60.3
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "หลักร้อย",
+        "digits": [
+          {
+            "digit": "4",
+            "score": 65.1
+          },
+          {
+            "digit": "3",
+            "score": 57.6
+          },
+          {
+            "digit": "9",
+            "score": 55.8
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "label": "หลักสิบ",
+        "digits": [
+          {
+            "digit": "0",
+            "score": 76.9
+          },
+          {
+            "digit": "7",
+            "score": 68.4
+          },
+          {
+            "digit": "6",
+            "score": 68.3
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "label": "หลักหน่วย",
+        "digits": [
+          {
+            "digit": "1",
+            "score": 71.7
+          },
+          {
+            "digit": "0",
+            "score": 63.4
+          },
+          {
+            "digit": "5",
+            "score": 60.2
+          }
+        ]
+      }
+    ]
+  },
+  "backtest": {
+    "last2": {
+      "draws_evaluated": 240,
+      "hits_top5": 11,
+      "hit_rate": 0.0458,
+      "baseline_rate": 0.05
+    },
+    "last3": {
+      "draws_evaluated": 240,
+      "hits_top5": 4,
+      "hit_rate": 0.0167,
+      "baseline_rate": 0.01
+    },
+    "front3": {
+      "draws_evaluated": 222,
+      "hits_top5": 2,
+      "hit_rate": 0.009,
+      "baseline_rate": 0.01
+    },
+    "tier1to5": {
+      "draws_evaluated": 240,
+      "hits_top5": 1,
+      "hit_rate": 0.0042,
+      "baseline_rate": 0.00084
+    }
+  }
+}

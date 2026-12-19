@@ -1,0 +1,26 @@
+{
+  "last2": {
+    "draws_evaluated": 240,
+    "hits_top5": 11,
+    "hit_rate": 0.0458,
+    "baseline_rate": 0.05
+  },
+  "last3": {
+    "draws_evaluated": 240,
+    "hits_top5": 4,
+    "hit_rate": 0.0167,
+    "baseline_rate": 0.01
+  },
+  "front3": {
+    "draws_evaluated": 222,
+    "hits_top5": 2,
+    "hit_rate": 0.009,
+    "baseline_rate": 0.01
+  },
+  "tier1to5": {
+    "draws_evaluated": 240,
+    "hits_top5": 1,
+    "hit_rate": 0.0042,
+    "baseline_rate": 0.00084
+  }
+}

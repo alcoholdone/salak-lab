@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-lotto.local/schemas/index.schema.json",
+  "title": "My-Lotto Data Index",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "last_final_draw",
+    "next_draw",
+    "available_years",
+    "total_draws",
+    "latest_prediction_date"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generated_at": { "type": "string" },
+    "last_final_draw": { "type": ["string", "null"] },
+    "next_draw": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "next_draw_rescheduled_reason": { "type": ["string", "null"] },
+    "available_years": {
+      "type": "array",
+      "items": { "type": "integer" }
+    },
+    "total_draws": { "type": "integer", "minimum": 0 },
+    "latest_prediction_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

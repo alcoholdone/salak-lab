@@ -1,0 +1,69 @@
+from lotto_pipeline.analysis.backtest import run_detailed_last2_backtest
+from lotto_pipeline.models import DrawRecord
+from lotto_pipeline.sources.llm_extract import extract_numbers_regex
+from lotto_pipeline.sources.manual_tips import merge_tips_docs
+
+
+def test_regex_filters_thai_dates_and_years():
+    text = "เลขเด็ดงวดวันที่ 30 ธันวาคม 2569 (16 ธ.ค. 69) โค้งสุดท้ายปี 69 เปิดแนวทาง 25 ชุด เงินรางวัล 6 ล้านบาท จับตา 47-74-289"
+    nums = extract_numbers_regex(text)
+    assert "47" in nums["last2"]
+    assert "74" in nums["last2"]
+    assert "289" in nums["last3"]
+    assert "30" not in nums["last2"]
+    assert "16" not in nums["last2"]
+    assert "69" not in nums["last2"]
+    assert "25" not in nums["last2"]
+    assert "2569" not in nums["last3"]
+
+
+def test_merge_tips_drops_demo_when_real_exists():
+    manual_docs = [
+        {
+            "draw_date": "2026-12-30",
+            "captured_at": "2026-12-19T09:00:00+07:00",
+            "sources": [
+                {"id": "demo-1", "name": "Demo", "is_demo": True, "numbers": {"last2": ["11"]}},
+                {"id": "manual-real", "name": "Manual Real", "is_demo": False, "numbers": {"last2": ["22"]}},
+            ],
+        }
+    ]
+    auto_doc = {
+        "draw_date": "2026-12-30",
+        "captured_at": "2026-12-19T10:00:00+07:00",
+        "sources": [
+            {"id": "rss-sanook", "name": "Sanook", "is_demo": False, "numbers": {"last2": ["47"]}},
+        ],
+    }
+    merged = merge_tips_docs(manual_docs, auto_doc)
+    assert len(merged) == 1
+    ids = {s["id"] for s in merged[0]["sources"]}
+    assert ids == {"manual-real", "rss-sanook"}
+
+
+def test_detailed_last2_backtest():
+    draws: list[DrawRecord] = []
+    year, month = 2020, 1
+    for i in range(80):
+        day = 1 if i % 2 == 0 else 16
+        draws.append(
+            DrawRecord(
+                draw_date=f"{year:04d}-{month:02d}-{day:02d}",
+                status="final",
+                first=str((i * 104729) % 1000000).zfill(6),
+                front3=["111", "222"],
+                last3=["333", "444"],
+                last2=str((i * 29 + 3) % 100).zfill(2),
+                sources=["test"],
+            )
+        )
+        if i % 2 == 1:
+            month += 1
+            if month > 12:
+                month = 1
+                year += 1
+
+    res = run_detailed_last2_backtest(draws, warmup=48, max_eval=30)
+    assert res["draws_evaluated"] == 30
+    assert {s["id"] for s in res["signals"]} == {"freq", "hot", "gap", "month", "carry", "combined"}
+    assert sum(y["draws_evaluated"] for y in res["by_year"]) == 30
