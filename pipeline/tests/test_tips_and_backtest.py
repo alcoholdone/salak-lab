@@ -5,6 +5,7 @@ from lotto_pipeline.models import DrawRecord
 from lotto_pipeline.sources.llm_extract import (
     _validate_next_draw_date,
     extract_numbers_regex,
+    extract_tips_from_articles,
     parse_interactions_response,
     parse_json_from_text,
 )
@@ -116,3 +117,23 @@ def test_parse_interactions_response():
     text, urls = parse_interactions_response(sample)
     assert "ไทยรัฐ" in text
     assert urls == ["https://www.thairath.co.th/lottery/news"]
+
+
+def test_extract_tips_from_khaosod_body_without_api_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    articles = [
+        {
+            "title": "โค้งสุดท้าย แม่น้ำหนึ่ง จัดให้ เลขเด็ด-เลข 2 ตัวตรง",
+            "body": "งวดวันที่ 17 ธ.ค.2569 แม่น้ำหนึ่ง เปิดเลขท้าย 2 ตัว 97 , 94 , 92 , 72 , 74 , 42",
+            "url": "https://www.khaosod.co.th/lottery/news_10505260",
+            "publisher": "ข่าวสด",
+            "published_at": "2026-12-17T10:00:00+07:00",
+        }
+    ]
+    tips = extract_tips_from_articles(articles, "2027-01-02")
+    assert len(tips) == 1
+    assert tips[0]["is_demo"] is False
+    assert "แม่น้ำหนึ่ง" in tips[0]["name"]
+    assert tips[0]["extraction_method"] == "rss-regex"
+    for expected in ("97", "94", "92", "72", "74", "42"):
+        assert expected in tips[0]["numbers"]["last2"]

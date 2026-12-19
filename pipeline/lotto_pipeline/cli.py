@@ -311,25 +311,19 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
     next_cal = _refresh_next_draw_online(data_dir, last_final_draw, today)
     next_draw_date = next_cal.draw_date
 
-    print(f"Fetching Thai lottery tips for upcoming draw {next_draw_date}...")
-    extracted = fetch_tips_with_gemini_search(next_draw_date)
-    note_text = f"ค้นหาและสกัดอัตโนมัติด้วย Gemini Search Grounding (งวด {next_draw_date})"
-    if extracted:
-        print(f"Gemini Search extracted tips from {len(extracted)} source(s).")
-    else:
-        print("Gemini Search unavailable or returned no tips. Falling back to RSS headline regex...")
-        articles = fetch_thai_lottery_news_rss()
-        print(f"Fetched {len(articles)} recent article(s).")
-        extracted = extract_tips_from_articles(articles, next_draw_date)
-        note_text = f"รวบรวมอัตโนมัติจากข่าว RSS ล่าสุด ({len(articles)} ข่าว)"
-        print(f"Regex fallback extracted tips from {len(extracted)} publisher(s).")
+    print(f"Fetching direct Thai lottery RSS feeds for upcoming draw {next_draw_date}...")
+    articles = fetch_thai_lottery_news_rss()
+    print(f"Fetched {len(articles)} recent tip article(s).")
+    extracted = extract_tips_from_articles(articles, next_draw_date)
+    methods = sorted({s.get("extraction_method", "rss-regex") for s in extracted})
+    print(f"Extracted tips from {len(extracted)} source(s) using {methods}.")
 
     if extracted:
         captured_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
         auto_doc = {
             "draw_date": next_draw_date,
             "captured_at": captured_at,
-            "note": note_text,
+            "note": f"รวบรวมอัตโนมัติจากข่าวหวยล่าสุด ({len(articles)} บทความ จากข่าวสด/Sanook)",
             "sources": extracted,
         }
         manual_docs = load_all_manual_tips(root / "sources" / "manual")
