@@ -27,15 +27,17 @@ _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _SPACE_RE = re.compile(r"\s+")
 _CONTENT_NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
 
-# Skip non-tip news (draw results, bank lotteries, foreign lotteries, winner stories, horoscopes)
+# Skip non-tip news (draw results, bank/foreign lotteries, winners, horoscopes, car plates, oddities)
 _SKIP_TITLE_RE = re.compile(
     r"ตรวจหวย|ผลสลาก|ธ\.ก\.ส\.|ออมสิน|หวยลาว|หวยฮานอย|หวยยี่กี|หวยหุ้น|หวยมาเลย์|"
-    r"ถูกรางวัลที่\s*1|ถูกหวย|เศรษฐีใหม่|เช็คดวงวันนี้|ดวงวันนี้|สถิติหวย"
+    r"ถูกรางวัลที่\s*1|ถูกหวย|เศรษฐีใหม่|เช็คดวงวันนี้|ดวงวันนี้|สถิติหวย|"
+    r"ป้ายแดง|เลขทะเบียน|งูเหลือม|กล้วยประหลาด|คลอดลูกบนรถ"
 )
 # Positive keyword filter for general lifestyle/news feeds
 _LOTTO_KEYWORD_RE = re.compile(
     r"เลขเด็ด|แนวทางหวย|สลากกินแบ่ง|ปฏิทินจีน|ปฏิทินคำชะโนด|หลวงปู่ศิลา|"
-    r"แม่จำเนียร|แม่น้ำหนึ่ง|ม้าสีหมอก|นกตาทิพย์|มหาทักษา|คอหวย|เลขทะเบียน|หวยงวด"
+    r"แม่จำเนียร|แม่น้ำหนึ่ง|เจ๊ฟองเบียร์|เจ๊นุ๊ก|ไทยรัฐ|เดลินิวส์|"
+    r"ม้าสีหมอก|นกตาทิพย์|มหาทักษา|เสือตกถัง|เณรน้อย|ควายนำโชค|อ\.น๊อตตี้|ดุ่ย ภรัญ"
 )
 
 _THAI_MONTHS_SHORT = (

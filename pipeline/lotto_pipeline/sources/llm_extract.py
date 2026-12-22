@@ -51,21 +51,32 @@ _TOKEN_2_RE = re.compile(r"(?<!\d)(\d{2})(?!\d)")
 _CODE_FENCE_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```", re.IGNORECASE)
 
 _KNOWN_GURUS: list[tuple[str, str]] = [
+    ("แม่จำเนียร", "แม่จำเนียร"),
     ("แม่น้ำหนึ่ง", "แม่น้ำหนึ่ง"),
     ("เจ๊ฟองเบียร์", "เจ๊ฟองเบียร์"),
     ("เจ๊นุ๊ก", "เจ๊นุ๊ก บารมีมหาเฮง"),
-    ("แม่จำเนียร", "แม่จำเนียร"),
-    ("โปเตโต้", "เพจ POTATO (โปเตโต้)"),
-    ("POTATO", "เพจ POTATO (โปเตโต้)"),
-    ("บอล เชิญยิ้ม", "บอล เชิญยิ้ม"),
+    ("ไทยรัฐ", "ไทยรัฐ"),
+    ("เดลินิวส์", "เดลินิวส์"),
+    ("บางกอกทูเดย์", "บางกอกทูเดย์"),
+    ("มหาทักษา", "มหาทักษา"),
     ("ปฏิทินจีน", "ปฏิทินจีน"),
     ("คำชะโนด", "คำชะโนด"),
     ("หลวงปู่ศิลา", "ปฏิทินหลวงปู่ศิลา"),
     ("ม้าสีหมอก", "ม้าสีหมอก"),
     ("นกตาทิพย์", "นกตาทิพย์"),
-    ("มหาทักษา", "มหาทักษา"),
-    ("ไทยรัฐ", "ไทยรัฐ"),
-    ("เดลินิวส์", "เดลินิวส์"),
+    ("โปเตโต้", "เพจ POTATO (โปเตโต้)"),
+    ("POTATO", "เพจ POTATO (โปเตโต้)"),
+    ("บอล เชิญยิ้ม", "บอล เชิญยิ้ม"),
+    ("เสือตกถัง", "เสือตกถังพลังเงินดี"),
+    ("เณรน้อย", "เณรน้อย ซื้อหวยยังโยม"),
+    ("ควายนำโชค", "ควายนำโชค"),
+    ("อ.น๊อตตี้", "อ.น๊อตตี้"),
+    ("ดุ่ย ภรัญ", "ดุ่ย ภรัญฯ"),
+    ("มนต์สิทธิ์", "มนต์สิทธิ์ คำสร้อย"),
+    ("ฮาย อาภาพร", "ฮาย อาภาพร"),
+    ("สุนารี", "สุนารี ราชสีมา"),
+    ("พญาบึ้ง", "พญาบึ้ง"),
+    ("ไอ้ไข่", "ไอ้ไข่วัดเจดีย์"),
     ("ท้าวเวสสุวรรณ", "ท้าวเวสสุวรรณ"),
 ]
 
@@ -90,11 +101,19 @@ def _slugify_publisher(name: str, prefix: str = "rss") -> str:
     return f"{prefix}-{digest}"
 
 
-def _detect_guru_name(title: str, body: str, publisher: str) -> str:
+def match_known_guru(title: str, body: str = "") -> str | None:
+    """Return canonical Thai lottery guru name if matched in title/opening, else None."""
     hay = f"{title} {body[:400]}"
     for keyword, label in _KNOWN_GURUS:
         if keyword in hay:
-            return f"{label} ({publisher})"
+            return label
+    return None
+
+
+def _detect_guru_name(title: str, body: str, publisher: str) -> str:
+    matched = match_known_guru(title, body)
+    if matched is not None:
+        return matched
     short_title = title.strip()
     if len(short_title) > 36:
         short_title = short_title[:36].rstrip() + "…"
@@ -329,8 +348,16 @@ def _try_gemini_text_extract(articles: list[dict], draw_date: str, api_key: str)
         return None
 
 
-def extract_tips_from_articles(articles: list[dict], draw_date: str) -> list[dict]:
-    """Extract lottery tips from RSS article bodies (text-only Gemini if available, else free regex)."""
+def extract_tips_from_articles(
+    articles: list[dict],
+    draw_date: str,
+    known_gurus_only: bool = True,
+) -> list[dict]:
+    """Extract lottery tips from RSS article bodies (text-only Gemini if available, else free regex).
+
+    When `known_gurus_only=True`, only articles matching a curated major Thai lottery source
+    are kept, and duplicate reports of the same guru across publishers are merged into one entry.
+    """
     if not articles:
         return []
 
@@ -346,6 +373,10 @@ def extract_tips_from_articles(articles: list[dict], draw_date: str) -> list[dic
         if _NON_GLO_RE.search(title):
             continue
 
+        canonical_guru = match_known_guru(title, body)
+        if known_gurus_only and canonical_guru is None:
+            continue
+
         publisher = str(art.get("publisher") or "ข่าวหวย").strip()
         if gemini_map is not None and idx in gemini_map:
             row = gemini_map[idx]
@@ -355,17 +386,17 @@ def extract_tips_from_articles(articles: list[dict], draw_date: str) -> list[dic
                 "front3": _clean_num_list(row.get("front3"), 3)[:4],
                 "first6": _clean_num_list(row.get("first6"), 6)[:2],
             }
-            name = str(row.get("name") or "").strip() or _detect_guru_name(title, body, publisher)
+            name = canonical_guru or str(row.get("name") or "").strip() or _detect_guru_name(title, body, publisher)
             method = "gemini"
         else:
             nums = extract_numbers_regex(f"{title} {body}")
-            name = _detect_guru_name(title, body, publisher)
+            name = canonical_guru or _detect_guru_name(title, body, publisher)
             method = "rss-regex"
 
         if not any(nums[k] for k in ("last2", "last3", "front3", "first6")):
             continue
 
-        # Use unique hash when guru name isn't matched (avoids collapsing unrelated articles from same publisher)
+        # Slugify by canonical guru name so reports from multiple publishers merge cleanly
         sid = _slugify_publisher(name, prefix="rss")
         if name.startswith(f"{publisher}:"):
             digest = hashlib.sha1(art.get("url", title).encode("utf-8")).hexdigest()[:8]

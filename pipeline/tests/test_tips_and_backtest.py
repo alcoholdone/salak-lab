@@ -211,3 +211,34 @@ def test_merge_tips_accumulates_existing_sources():
     }
     merged = merge_tips_docs([existing_doc], new_doc)
     assert {s["id"] for s in merged[0]["sources"]} == {"rss-old", "rss-new"}
+
+
+def test_known_gurus_only_filters_noise_and_deduplicates_across_publishers(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    articles = [
+        {
+            "title": "อรอุมา สิทธิรักษ์ ถอยรถป้ายแดง คอหวยแห่ส่องเลขทะเบียน 42",
+            "body": "ทะเบียนรถ 1234 ลงท้าย 42",
+            "url": "https://thethaiger.com/1",
+            "publisher": "The Thaiger",
+            "published_at": "2026-12-20T10:00:00+07:00",
+        },
+        {
+            "title": "แม่จำเนียร 10 อันดับเลขขายดี งวด 2 ม.ค. 70",
+            "body": "เลขมาแรง 47 74 29",
+            "url": "https://khaosod.co.th/2",
+            "publisher": "ข่าวสด",
+            "published_at": "2026-12-21T09:00:00+07:00",
+        },
+        {
+            "title": "เปิดเลขขายดี แม่จำเนียร งวด 2 ม.ค. 70",
+            "body": "จับตา 47 69",
+            "url": "https://matichon.co.th/3",
+            "publisher": "มติชน",
+            "published_at": "2026-12-22T09:00:00+07:00",
+        },
+    ]
+    tips = extract_tips_from_articles(articles, "2027-01-02", known_gurus_only=True)
+    assert len(tips) == 1
+    assert tips[0]["name"] == "แม่จำเนียร"
+    assert set(tips[0]["numbers"]["last2"]) == {"47", "74", "29", "69"}

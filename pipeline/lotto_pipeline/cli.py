@@ -23,6 +23,7 @@ from lotto_pipeline.models import CalendarDraw, DataIndex
 from lotto_pipeline.sources.llm_extract import (
     extract_tips_from_articles,
     fetch_tips_with_gemini_search,
+    match_known_guru,
     verify_next_draw_with_gemini,
 )
 from lotto_pipeline.sources.manual_tips import (
@@ -342,7 +343,12 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
         try:
             raw_prev = json.loads(tips_path.read_text(encoding="utf-8"))
             for s in raw_prev.get("sources") or []:
-                if not s.get("is_demo", False) and s.get("id"):
+                if s.get("is_demo", False) or not s.get("id"):
+                    continue
+                # Keep manual entries or RSS entries matching curated major gurus only
+                if s.get("extraction_method") == "manual" or match_known_guru(
+                    str(s.get("name") or ""), str(s.get("note") or "")
+                ):
                     existing_sources[str(s["id"])] = s
         except (ValueError, OSError):
             pass
