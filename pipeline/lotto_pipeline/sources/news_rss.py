@@ -12,8 +12,8 @@ import httpx
 
 DIRECT_RSS_FEEDS: list[tuple[str, str, bool]] = [
     ("ข่าวสด", "https://www.khaosod.co.th/lottery/feed", False),
+    ("มติชน", "https://www.matichon.co.th/tag/%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%94/feed", False),
     ("The Thaiger", "https://thethaiger.com/th/feed", True),
-    ("มติชน", "https://www.matichon.co.th/lifestyle/feed", True),
     ("สยามนิวส์", "https://www.siamnews.com/rss", True),
 ]
 USER_AGENT = (

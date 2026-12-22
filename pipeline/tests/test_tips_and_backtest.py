@@ -192,3 +192,22 @@ def test_parse_rss_require_lotto_keyword():
     items = parse_rss_xml(xml, default_publisher="The Thaiger", require_lotto_keyword=True)
     assert len(items) == 1
     assert items[0]["url"] == "https://example.com/2"
+
+
+def test_merge_tips_accumulates_existing_sources():
+    existing_doc = {
+        "draw_date": "2027-01-02",
+        "captured_at": "2026-12-19T13:30:00+07:00",
+        "sources": [
+            {"id": "rss-old", "name": "หลวงปู่ศิลา", "is_demo": False, "numbers": {"last2": ["32"]}},
+        ],
+    }
+    new_doc = {
+        "draw_date": "2027-01-02",
+        "captured_at": "2026-12-22T10:00:00+07:00",
+        "sources": [
+            {"id": "rss-new", "name": "แม่น้ำหนึ่ง", "is_demo": False, "numbers": {"last2": ["47"]}},
+        ],
+    }
+    merged = merge_tips_docs([existing_doc], new_doc)
+    assert {s["id"] for s in merged[0]["sources"]} == {"rss-old", "rss-new"}

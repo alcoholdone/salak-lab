@@ -334,13 +334,42 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
     captured_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     manual_docs = load_all_manual_tips(root / "sources" / "manual")
     manual_for_next = get_tips_for_draw(manual_docs, next_draw_date)
-    if extracted:
-        pub_names = "/".join(sorted({str(a.get("publisher") or "RSS") for a in articles}))
+
+    # Accumulate: load existing non-demo sources for this draw so rotated RSS items are never wiped
+    tips_path = data_dir / "tips" / f"{next_draw_date}.json"
+    existing_sources: dict[str, dict] = {}
+    if tips_path.exists():
+        try:
+            raw_prev = json.loads(tips_path.read_text(encoding="utf-8"))
+            for s in raw_prev.get("sources") or []:
+                if not s.get("is_demo", False) and s.get("id"):
+                    existing_sources[str(s["id"])] = s
+        except (ValueError, OSError):
+            pass
+
+    for s in extracted:
+        existing_sources[str(s["id"])] = s
+
+    accumulated = sorted(
+        existing_sources.values(),
+        key=lambda x: (x.get("published_at") or "", x.get("id") or ""),
+        reverse=True,
+    )
+
+    if accumulated:
+        pub_names = "/".join(
+            sorted({str(a.get("publisher") or "RSS") for a in articles})
+        ) or "RSS"
+        note_text = (
+            f"สะสมอัตโนมัติสำหรับงวด {next_draw_date} ({len(accumulated)} แหล่ง"
+            + (f" · ล่าสุดจาก {pub_names}" if articles else "")
+            + ")"
+        )
         auto_doc = {
             "draw_date": next_draw_date,
             "captured_at": captured_at,
-            "note": f"รวบรวมอัตโนมัติจากข่าวหวยงวด {next_draw_date} ({len(articles)} บทความ จาก {pub_names})",
-            "sources": extracted,
+            "note": note_text,
+            "sources": accumulated,
         }
         merged_docs = merge_tips_docs(manual_docs, auto_doc)
         next_doc = get_tips_for_draw(merged_docs, next_draw_date)
@@ -355,7 +384,7 @@ def cmd_fetch_tips(root: Path, today: date) -> int:
         }
 
     if next_doc is not None:
-        write_json_if_changed(data_dir / "tips" / f"{next_draw_date}.json", next_doc)
+        write_json_if_changed(tips_path, next_doc)
 
     return cmd_analyze(root, today)
 
