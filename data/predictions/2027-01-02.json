@@ -1,6 +1,6 @@
 {
   "draw_date": "2027-01-02",
-  "generated_at": "2026-12-26T06:54:39+00:00",
+  "generated_at": "2026-12-28T07:38:51+00:00",
   "model_version": "1.0.0",
   "weights": {
     "stats": 0.7,
@@ -10,16 +10,16 @@
     "last2": [
       {
         "number": "06",
-        "score": 80.2,
+        "score": 80.1,
         "stats_score": 81.4,
-        "consensus_score": 77.1,
+        "consensus_score": 76.6,
         "signals": {
           "freq": 2.503,
           "hot": 4.038,
           "gap": -1.053,
           "month": -0.439,
           "carry": 1.082,
-          "consensus": 1.425
+          "consensus": 1.393
         },
         "last_seen_date": "2026-11-16",
         "gap": 2,
@@ -30,16 +30,16 @@
       },
       {
         "number": "25",
-        "score": 69.4,
+        "score": 69.2,
         "stats_score": 65.7,
-        "consensus_score": 77.1,
+        "consensus_score": 76.6,
         "signals": {
           "freq": 0.592,
           "hot": -0.55,
           "gap": 1.752,
           "month": 3.549,
           "carry": -0.692,
-          "consensus": 1.425
+          "consensus": 1.393
         },
         "last_seen_date": "2019-05-02",
         "gap": 181,
@@ -50,16 +50,16 @@
       },
       {
         "number": "79",
-        "score": 69.3,
+        "score": 69.1,
         "stats_score": 65.5,
-        "consensus_score": 77.1,
+        "consensus_score": 76.6,
         "signals": {
           "freq": 2.981,
           "hot": -0.433,
           "gap": 0.627,
           "month": -0.439,
           "carry": -0.692,
-          "consensus": 1.425
+          "consensus": 1.393
         },
         "last_seen_date": "2024-04-16",
         "gap": 64,
@@ -70,16 +70,16 @@
       },
       {
         "number": "83",
-        "score": 68.7,
+        "score": 68.5,
         "stats_score": 64.7,
-        "consensus_score": 77.1,
+        "consensus_score": 76.6,
         "signals": {
           "freq": 1.07,
           "hot": 2.56,
           "gap": -1.085,
           "month": -0.439,
           "carry": -0.692,
-          "consensus": 1.425
+          "consensus": 1.393
         },
         "last_seen_date": "2026-12-01",
         "gap": 1,
@@ -90,16 +90,16 @@
       },
       {
         "number": "92",
-        "score": 67.3,
+        "score": 67.2,
         "stats_score": 62.6,
-        "consensus_score": 77.1,
+        "consensus_score": 76.6,
         "signals": {
           "freq": 1.548,
           "hot": -0.533,
           "gap": 0.783,
           "month": 1.555,
           "carry": -0.692,
-          "consensus": 1.425
+          "consensus": 1.393
         },
         "last_seen_date": "2023-02-01",
         "gap": 93,
