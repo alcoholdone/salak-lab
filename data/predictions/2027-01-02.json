@@ -1,6 +1,6 @@
 {
   "draw_date": "2027-01-02",
-  "generated_at": "2026-12-30T20:00:09+00:00",
+  "generated_at": "2027-01-01T07:49:04+00:00",
   "model_version": "1.0.0",
   "weights": {
     "stats": 0.7,
@@ -10,16 +10,16 @@
     "last2": [
       {
         "number": "06",
-        "score": 83.3,
+        "score": 82.3,
         "stats_score": 81.4,
-        "consensus_score": 87.2,
+        "consensus_score": 84.1,
         "signals": {
           "freq": 2.503,
           "hot": 4.038,
           "gap": -1.053,
           "month": -0.439,
           "carry": 1.082,
-          "consensus": 2.258
+          "consensus": 1.96
         },
         "last_seen_date": "2026-11-16",
         "gap": 2,
@@ -31,16 +31,16 @@
       },
       {
         "number": "01",
-        "score": 71.1,
+        "score": 69.5,
         "stats_score": 61.3,
-        "consensus_score": 87.2,
+        "consensus_score": 84.1,
         "signals": {
           "freq": -0.841,
           "hot": 2.749,
           "gap": -1.103,
           "month": -0.439,
           "carry": 2.855,
-          "consensus": 2.258
+          "consensus": 1.96
         },
         "last_seen_date": "2026-12-17",
         "gap": 0,
@@ -51,152 +51,72 @@
         ]
       },
       {
-        "number": "71",
-        "score": 67.4,
-        "stats_score": 55.4,
-        "consensus_score": 87.2,
-        "signals": {
-          "freq": 0.115,
-          "hot": 1.241,
-          "gap": -0.968,
-          "month": -0.439,
-          "carry": 1.082,
-          "consensus": 2.258
-        },
-        "last_seen_date": "2026-07-16",
-        "gap": 10,
-        "mean_gap": 96.0,
-        "sources": [
-          "rss-26211f0a",
-          "rss-a8a06a15"
-        ]
-      },
-      {
-        "number": "07",
-        "score": 66.7,
-        "stats_score": 54.2,
-        "consensus_score": 87.2,
+        "number": "48",
+        "score": 69.1,
+        "stats_score": 72.1,
+        "consensus_score": 61.3,
         "signals": {
           "freq": 0.592,
-          "hot": 0.41,
-          "gap": -0.788,
+          "hot": 4.495,
+          "gap": -1.04,
           "month": -0.439,
-          "carry": 1.082,
-          "consensus": 2.258
+          "carry": -0.692,
+          "consensus": 0.54
         },
-        "last_seen_date": "2026-02-16",
-        "gap": 20,
+        "last_seen_date": "2026-10-16",
+        "gap": 4,
         "mean_gap": 82.3,
         "sources": [
-          "rss-a8a06a15",
-          "rss-45e6e265"
+          "rss-9e0af941"
         ]
       },
       {
-        "number": "64",
-        "score": 66.0,
-        "stats_score": 66.4,
-        "consensus_score": 65.1,
+        "number": "70",
+        "score": 67.9,
+        "stats_score": 58.9,
+        "consensus_score": 84.1,
+        "signals": {
+          "freq": 0.115,
+          "hot": 1.88,
+          "gap": -1.035,
+          "month": -0.439,
+          "carry": 1.082,
+          "consensus": 1.96
+        },
+        "last_seen_date": "2026-10-01",
+        "gap": 5,
+        "mean_gap": 96.0,
+        "sources": [
+          "rss-9e0af941",
+          "rss-53a99cbd"
+        ]
+      },
+      {
+        "number": "69",
+        "score": 67.6,
+        "stats_score": 58.4,
+        "consensus_score": 84.1,
         "signals": {
           "freq": 1.07,
-          "hot": 2.817,
-          "gap": -0.995,
+          "hot": 1.341,
+          "gap": -0.941,
           "month": -0.439,
           "carry": -0.692,
-          "consensus": 0.732
+          "consensus": 1.96
         },
-        "last_seen_date": "2026-09-16",
-        "gap": 6,
+        "last_seen_date": "2026-08-01",
+        "gap": 9,
         "mean_gap": 72.0,
         "sources": [
-          "rss-a04e0143"
+          "rss-9e0af941",
+          "rss-87f71589"
         ]
       }
     ],
     "last3": [
       {
-        "number": "477",
-        "score": 91.9,
-        "stats_score": 72.6,
-        "consensus_score": 98.6,
-        "signals": {
-          "freq": 2.288,
-          "hot": 0.19,
-          "gap": -1.28,
-          "month": 3.703,
-          "carry": 1.209,
-          "consensus": 6.828
-        },
-        "last_seen_date": "2025-01-17",
-        "gap": 46,
-        "mean_gap": 165.0,
-        "sources": [
-          "rss-a04e0143"
-        ]
-      },
-      {
-        "number": "803",
-        "score": 91.2,
-        "stats_score": 70.1,
-        "consensus_score": 98.6,
-        "signals": {
-          "freq": 0.552,
-          "hot": -0.256,
-          "gap": 1.497,
-          "month": 3.703,
-          "carry": 1.209,
-          "consensus": 6.828
-        },
-        "last_seen_date": "2008-12-16",
-        "gap": 429,
-        "mean_gap": 275.0,
-        "sources": [
-          "rss-d090bec7"
-        ]
-      },
-      {
-        "number": "137",
-        "score": 89.4,
-        "stats_score": 63.5,
-        "consensus_score": 98.6,
-        "signals": {
-          "freq": 1.42,
-          "hot": 1.544,
-          "gap": -1.621,
-          "month": -0.245,
-          "carry": 1.209,
-          "consensus": 6.828
-        },
-        "last_seen_date": "2025-12-01",
-        "gap": 25,
-        "mean_gap": 206.2,
-        "sources": [
-          "rss-a04e0143"
-        ]
-      },
-      {
-        "number": "523",
-        "score": 88.2,
-        "stats_score": 59.5,
-        "consensus_score": 98.6,
-        "signals": {
-          "freq": 2.288,
-          "hot": -0.23,
-          "gap": -0.676,
-          "month": -0.245,
-          "carry": -0.115,
-          "consensus": 6.828
-        },
-        "last_seen_date": "2023-02-16",
-        "gap": 92,
-        "mean_gap": 165.0,
-        "sources": [
-          "rss-d090bec7"
-        ]
-      },
-      {
         "number": "893",
-        "score": 87.0,
+        "score": 94.3,
         "stats_score": 55.6,
         "consensus_score": 98.6,
         "signals": {
@@ -205,12 +125,97 @@
           "gap": 1.205,
           "month": -0.245,
           "carry": -0.115,
-          "consensus": 6.828
+          "consensus": 10.36
         },
         "last_seen_date": "2010-07-01",
         "gap": 392,
         "mean_gap": 275.0,
         "sources": [
+          "rss-9e0af941",
+          "rss-26211f0a"
+        ]
+      },
+      {
+        "number": "475",
+        "score": 92.8,
+        "stats_score": 46.9,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -1.184,
+          "hot": -0.256,
+          "gap": 1.072,
+          "month": -0.245,
+          "carry": 1.209,
+          "consensus": 10.36
+        },
+        "last_seen_date": null,
+        "gap": null,
+        "mean_gap": 349.0,
+        "sources": [
+          "rss-9e0af941",
+          "rss-26211f0a"
+        ]
+      },
+      {
+        "number": "902",
+        "score": 92.5,
+        "stats_score": 45.3,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.316,
+          "hot": -0.256,
+          "gap": -0.056,
+          "month": -0.245,
+          "carry": -0.115,
+          "consensus": 10.36
+        },
+        "last_seen_date": "2012-05-16",
+        "gap": 348,
+        "mean_gap": 412.5,
+        "sources": [
+          "rss-9e0af941",
+          "rss-26211f0a"
+        ]
+      },
+      {
+        "number": "916",
+        "score": 92.3,
+        "stats_score": 44.4,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.316,
+          "hot": -0.256,
+          "gap": 0.438,
+          "month": -0.245,
+          "carry": -1.44,
+          "consensus": 10.36
+        },
+        "last_seen_date": "2008-06-01",
+        "gap": 442,
+        "mean_gap": 412.5,
+        "sources": [
+          "rss-9e0af941",
+          "rss-26211f0a"
+        ]
+      },
+      {
+        "number": "812",
+        "score": 92.0,
+        "stats_score": 42.8,
+        "consensus_score": 98.6,
+        "signals": {
+          "freq": -0.316,
+          "hot": -0.256,
+          "gap": 0.028,
+          "month": -0.245,
+          "carry": -1.44,
+          "consensus": 10.36
+        },
+        "last_seen_date": "2011-09-16",
+        "gap": 364,
+        "mean_gap": 412.5,
+        "sources": [
+          "rss-9e0af941",
           "rss-26211f0a"
         ]
       }

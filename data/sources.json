@@ -98,10 +98,10 @@
     {
       "id": "rss-9e0af941",
       "name": "ไอ้ไข่วัดเจดีย์",
-      "url": "https://www.khaosod.co.th/lottery/news_10515314",
+      "url": "https://thethaiger.com/th/news/1651767/",
       "is_demo": false,
       "extraction_method": "rss-regex",
-      "published_at": "2026-12-28T01:31:55+07:00",
+      "published_at": "2027-01-01T12:22:00+07:00",
       "draws_tracked": 1,
       "draws_evaluated": 0,
       "hits_last2": 0,
