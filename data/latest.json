@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-19T13:24:16+07:00",
+  "generated_at": "2027-01-02T16:31:15+00:00",
   "draw": {
-    "draw_date": "2026-12-17",
+    "draw_date": "2027-01-02",
     "status": "final",
-    "first": "605203",
+    "first": "669906",
     "front3": [
-      "062",
-      "766"
+      "540",
+      "585"
     ],
     "last3": [
-      "703",
-      "747"
+      "190",
+      "270"
     ],
-    "last2": "01",
+    "last2": "52",
     "sources": [
       "glo"
     ]
   },
   "next_draw": {
-    "draw_date": "2027-01-02",
+    "draw_date": "2027-01-17",
     "is_rescheduled": true,
-    "reason": "เลื่อนจากวันขึ้นปีใหม่ 1 ม.ค."
+    "reason": "เลื่อนจากวันครู 16 ม.ค."
   },
-  "total_draws": 476
+  "total_draws": 477
 }
